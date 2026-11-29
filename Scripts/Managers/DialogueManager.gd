@@ -4,6 +4,7 @@ extends Node
 signal dialogue_started
 signal dialogue_ended
 signal line_changed(line: Dictionary)
+signal player_control_changed(locked: bool)
 
 var is_active: bool = false
 
@@ -75,6 +76,8 @@ func start_dialogue(file_path: String) -> void:
 	current_line_index = 0
 	is_active = true
 
+	player_control_changed.emit(true)
+
 	dialogue_started.emit()
 	display_current_line()
 
@@ -119,5 +122,7 @@ func end_dialogue() -> void:
 	current_line_index = 0
 
 	dialogue_ui.hide_dialogue()
+
+	player_control_changed.emit(false)
 
 	dialogue_ended.emit()

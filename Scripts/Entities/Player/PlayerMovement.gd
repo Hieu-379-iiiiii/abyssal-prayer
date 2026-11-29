@@ -10,6 +10,8 @@ extends Node
 
 var facing_direction: Vector2 = Vector2.DOWN
 var is_dashing: bool = false
+var controls_locked: bool = false
+
 
 var dash_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
@@ -19,12 +21,29 @@ func _ready() -> void:
 	if player == null:
 		player = get_parent() as Player
 
+	DialogueManager.player_control_changed.connect(_on_player_control_changed)
+
+
+func _on_player_control_changed(locked: bool) -> void:
+	controls_locked = locked
+
+	if controls_locked:
+		is_dashing = false
+		dash_timer = 0.0
+
+		if player:
+			player.velocity = Vector2.ZERO
+
 
 func physics_update(delta: float) -> void:
 	if player == null:
 		return
 
 	if player.stats.is_dead:
+		player.velocity = Vector2.ZERO
+		return
+
+	if controls_locked:
 		player.velocity = Vector2.ZERO
 		return
 

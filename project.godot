@@ -20,6 +20,8 @@ config/icon="res://icon.svg"
 GameManager="*uid://cw1ldrswj222s"
 SceneLoader="*uid://dq7ukqlo8fqk2"
 DialogueManager="*uid://chc3asvu18668"
+ProgressionManager="*uid://cv8g8h3ignft0"
+SaveManager="*uid://cx4ey0anbe3gu"
 
 [display]
 
@@ -87,4 +89,4 @@ interact={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.06666667, 0.06666667, 0.06666667, 1)
+environment/defaults/default_clear_color=Color(0.0014835635, 0.0017311646, 0.0035821195, 1)

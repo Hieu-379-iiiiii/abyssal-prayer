@@ -36,7 +36,7 @@ func _update_facing(dir: Vector2) -> void:
 	if dir == Vector2.ZERO:
 		return
 
-	if abs(dir.x) > abs(dir.y):
+	if abs(dir.x) >= abs(dir.y):
 		_last_dir_suffix = "left"
 		sprite.flip_h = dir.x > 0.0
 	else:

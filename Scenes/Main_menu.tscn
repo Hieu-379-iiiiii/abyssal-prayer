@@ -2,54 +2,89 @@
 
 [ext_resource type="Script" uid="uid://dx4x4i7wudf8m" path="res://Scripts/UI/SystemUIScripts/Menu_controller.gd" id="1_7sp8y"]
 [ext_resource type="Texture2D" uid="uid://0d3xj5ry80tf" path="res://Assets/BG/Menu_BG.png" id="2_pc006"]
+[ext_resource type="PackedScene" uid="uid://yt8fsae8hhja" path="res://Scenes/SystemUI/SaveSlotList.tscn" id="3_f7j37"]
 
-[node name="MainMenu" type="Node2D" unique_id=873604356]
+[node name="MainMenu" type="Control" unique_id=1566405117]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_7sp8y")
 
-[node name="Control" type="Control" parent="." unique_id=420095563]
-layout_mode = 3
-anchors_preset = 0
-
-[node name="Start" type="Button" parent="Control" unique_id=1858217250]
-layout_mode = 0
-offset_left = 532.0
-offset_top = 266.0
-offset_right = 619.0
-offset_bottom = 297.0
-text = "Chơi"
-
-[node name="Setting" type="Button" parent="Control" unique_id=2041640578]
-layout_mode = 0
-offset_left = 531.0
-offset_top = 316.0
-offset_right = 622.0
-offset_bottom = 347.0
-text = "Cài đặt"
-
-[node name="Quit" type="Button" parent="Control" unique_id=998489078]
-layout_mode = 0
-offset_left = 533.0
-offset_top = 376.0
-offset_right = 624.0
-offset_bottom = 407.0
-text = "Thoát"
-
-[node name="Label" type="Label" parent="Control" unique_id=1219636627]
-layout_mode = 0
-offset_left = 441.0
-offset_top = 182.0
-offset_right = 716.0
-offset_bottom = 240.0
-theme_override_font_sizes/font_size = 42
-text = "VỰC NGUYỆN"
-uppercase = true
-
-[node name="MenuBg" type="Sprite2D" parent="." unique_id=1313421793]
-z_index = -1
-position = Vector2(577.50006, 321)
-scale = Vector2(0.8335756, 0.83333325)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=175277423]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -688.0
+offset_top = -384.0
+offset_right = 688.0
+offset_bottom = 384.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_pc006")
 
-[connection signal="pressed" from="Control/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Control/Setting" to="." method="_on_setting_pressed"]
-[connection signal="pressed" from="Control/Quit" to="." method="_on_quit_pressed"]
+[node name="SaveSlotList" parent="." unique_id=878048395 instance=ExtResource("3_f7j37")]
+visible = false
+layout_mode = 1
+
+[node name="Control" type="Control" parent="." unique_id=420095563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=403252587]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=687636910]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/VBoxContainer" unique_id=1219636627]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "VỰC NGUYỆN"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Newgame" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=1020531371]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Chơi mới"
+
+[node name="Start" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=1858217250]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Chơi"
+
+[node name="Setting" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=2041640578]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Cài đặt"
+
+[node name="Quit" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=998489078]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Thoát"
+
+[node name="OverwriteConfirmation" type="ConfirmationDialog" parent="." unique_id=508690802]
+oversampling_override = 1.0
+
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Newgame" to="." method="_on_newgame_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Setting" to="." method="_on_setting_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

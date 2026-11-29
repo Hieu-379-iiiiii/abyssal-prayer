@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://beyd8dpfp224s"]
+
+[ext_resource type="Script" uid="uid://bad5u6hh4nvr0" path="res://Scripts/UI/SystemUIScripts/SaveSlot.gd" id="1_wi5fh"]
+
+[node name="SaveSlot" type="PanelContainer" unique_id=403789037]
+custom_minimum_size = Vector2(0, 130)
+offset_right = 372.0
+offset_bottom = 155.0
+script = ExtResource("1_wi5fh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=609685839]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1456780518]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Preview" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=2022815164]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=149481151]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1081632528]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SlotTitle" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1611191189]
+layout_mode = 2
+
+[node name="SlotStatus" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1097109067]
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1746472688]
+layout_mode = 2
+
+[node name="LastSaved" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=385721207]
+layout_mode = 2
+
+[node name="Playtime" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1207657612]
+layout_mode = 2

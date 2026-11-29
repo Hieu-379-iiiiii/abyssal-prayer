@@ -26,7 +26,6 @@ func _ready() -> void:
 	root.hide()
 
 	add_to_group("dialogue_ui")
-
 	DialogueManager.register_ui(self)
 
 	skip_button.pressed.connect(_on_skip_pressed)
@@ -86,6 +85,12 @@ func hide_dialogue() -> void:
 
 func _on_skip_pressed() -> void:
 	skip_requested.emit()
+
+
+func _on_dialogue_panel_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			advance_requested.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:

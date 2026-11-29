@@ -293,7 +293,8 @@ metadata/_custom_type_script = "uid://bwhpnqfvdj1qd"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1790273542]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_nfwxe")
-animation = &"Dash-top"
+animation = &"Dash-down"
+frame_progress = 0.8279751
 
 [node name="player_animation" type="Node" parent="." unique_id=71973734 node_paths=PackedStringArray("player", "sprite")]
 script = ExtResource("5_tj1vf")
