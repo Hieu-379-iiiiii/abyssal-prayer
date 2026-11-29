@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bu6fldf86yq8r" path="res://Scripts/UI/Dialouge/DialogueUI.gd" id="1_fa8sf"]
 
-[node name="DialogueUi" type="CanvasLayer" unique_id=903209731]
+[node name="DialogueUi" type="CanvasLayer" unique_id=903209731 groups=["dialogue_ui"]]
 script = ExtResource("1_fa8sf")
+typing_speed = null
 
 [node name="Root" type="Control" parent="." unique_id=842873319]
 layout_mode = 3

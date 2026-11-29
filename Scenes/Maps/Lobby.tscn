@@ -48,6 +48,6 @@ position = Vector2(-102, -412)
 
 [node name="InteractionComponent" parent="." unique_id=883286144 instance=ExtResource("8_ghf37")]
 position = Vector2(-2, -325)
-dialogue_id = "Prayer"
+dialogue_file = "res://Data/Dialogues/old_man.json"
 
 [node name="DialogueUi" parent="." unique_id=903209731 instance=ExtResource("9_34m0b")]

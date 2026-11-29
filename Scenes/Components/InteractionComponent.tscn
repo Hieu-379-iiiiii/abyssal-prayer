@@ -8,6 +8,8 @@ radius = 50.0
 
 [node name="InteractionComponent" type="Area2D" unique_id=883286144]
 script = ExtResource("1_lhunc")
+dialogue_id = null
+dialogue_lines = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2093213981]
 shape = SubResource("CircleShape2D_o6rod")

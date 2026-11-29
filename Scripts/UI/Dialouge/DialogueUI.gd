@@ -2,6 +2,9 @@
 class_name DialogueUI
 extends CanvasLayer
 
+signal advance_requested
+signal skip_requested
+
 @export_group("Text Animation")
 @export var typing_speed: float = 35.0
 
@@ -22,45 +25,47 @@ var typing_progress: float = 0.0
 func _ready() -> void:
 	root.hide()
 
-	skip_button.pressed.connect(skip_typing)
+	add_to_group("dialogue_ui")
+
+	DialogueManager.register_ui(self)
+
+	skip_button.pressed.connect(_on_skip_pressed)
+
+	advance_requested.connect(DialogueManager.advance_dialogue)
+	skip_requested.connect(DialogueManager.skip_typing)
 
 
 func _process(delta: float) -> void:
 	if not is_typing:
 		return
-		
+
 	typing_progress += delta * typing_speed
-	
+
 	var total := dialogue_text.get_total_character_count()
-	
+
 	dialogue_text.visible_characters = min(
-		int(typing_progress), total)
+		int(typing_progress),
+		total
+	)
+
 	if typing_progress >= total:
 		is_typing = false
 		dialogue_text.visible_characters = -1
 
 
-func show_line(
-	speaker: String,
-	portrait_path: String,
-	text: String
-) -> void:
-	
-	print("Dialogue: ", text)
-	print("Character count: ", dialogue_text.get_total_character_count())
-	print("Dialogue size: ", dialogue_text.size)
+func show_line(line: Dictionary) -> void:
 	root.show()
 
-	character_name.text = speaker
-	dialogue_text.text = text
+	character_name.text = line.get("speaker", "")
+	dialogue_text.text = line.get("text", "")
 
-	# Load character portrait
+	var portrait_path: String = line.get("portrait", "")
+
 	if portrait_path != "" and ResourceLoader.exists(portrait_path):
 		portrait.texture = load(portrait_path) as Texture2D
 	else:
 		portrait.texture = null
 
-	# Start typing animation
 	typing_progress = 0.0
 	dialogue_text.visible_characters = 0
 	is_typing = true
@@ -78,10 +83,15 @@ func hide_dialogue() -> void:
 	root.hide()
 	is_typing = false
 
-func _input(event: InputEvent) -> void:
+
+func _on_skip_pressed() -> void:
+	skip_requested.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not DialogueManager.is_active:
+		return
+
 	if event.is_action_pressed("ui_accept"):
-		show_line(
-			"Old Man",
-			"res://Assets/BG/Menu_BG.png",
-            "Welcome, traveler! It has been a long time since someone visited this place."
-		)
+		advance_requested.emit()
+		get_viewport().set_input_as_handled()

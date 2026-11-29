@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://cw1ldrswj222s"
 SceneLoader="*uid://dq7ukqlo8fqk2"
+DialogueManager="*uid://chc3asvu18668"
 
 [display]
 
@@ -28,7 +29,13 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
-"res://Scenes/": "green"
+"res://Assets/": "yellow",
+"res://Data/": "blue",
+"res://Scenes/": "green",
+"res://Scripts/": "red",
+"res://Scripts/Components/": "orange",
+"res://Scripts/Entities/": "yellow",
+"res://Scripts/Game Controller/": "orange"
 }
 
 [input]
