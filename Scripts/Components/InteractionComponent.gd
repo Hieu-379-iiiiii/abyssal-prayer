@@ -40,7 +40,7 @@ func _on_dialogue_ended() -> void:
 	awaiting_completion = false
 	pending_completion_flags.clear()
 	pending_stage = null
-	
+
 	if player_in_range and interaction_enabled:
 		prompt.show()
 
@@ -132,5 +132,5 @@ func start_interaction() -> void:
 
 
 func interact() -> void:
-	print("Interacting with: ", object_id)
+	#print("Interacting with: ", object_id)
 	start_interaction()

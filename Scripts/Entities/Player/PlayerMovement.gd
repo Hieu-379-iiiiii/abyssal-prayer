@@ -1,7 +1,11 @@
+
 class_name PlayerMovement
 extends Node
 
 @export var player: Player
+
+@export_group("Movement")
+@export var sprint_speed_multiplier: float = 1.7
 
 @export_group("Dash")
 @export var dash_speed: float = 600
@@ -10,8 +14,8 @@ extends Node
 
 var facing_direction: Vector2 = Vector2.DOWN
 var is_dashing: bool = false
+var is_sprinting: bool = false
 var controls_locked: bool = false
-
 
 var dash_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
@@ -29,6 +33,7 @@ func _on_player_control_changed(locked: bool) -> void:
 
 	if controls_locked:
 		is_dashing = false
+		is_sprinting = false
 		dash_timer = 0.0
 
 		if player:
@@ -44,10 +49,12 @@ func physics_update(delta: float) -> void:
 		return
 
 	if controls_locked:
+		is_sprinting = false
 		player.velocity = Vector2.ZERO
 		return
 
 	if is_dashing:
+		is_sprinting = false
 		_process_dash(delta)
 		return
 
@@ -62,13 +69,23 @@ func _process_movement() -> void:
 		"ui_left",
 		"ui_right",
 		"ui_up",
-        "ui_down"
+		"ui_down"
 	)
 
 	if input_direction != Vector2.ZERO:
 		facing_direction = input_direction.normalized()
 
-	player.velocity = input_direction * player.move_speed
+	is_sprinting = (
+		Input.is_key_pressed(KEY_SHIFT)
+		and input_direction != Vector2.ZERO
+	)
+
+	var current_speed := player.move_speed
+
+	if is_sprinting:
+		current_speed *= sprint_speed_multiplier
+
+	player.velocity = input_direction * current_speed
 	player.move_and_slide()
 
 

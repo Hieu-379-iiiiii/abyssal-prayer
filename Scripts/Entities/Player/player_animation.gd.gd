@@ -4,6 +4,10 @@ extends Node
 @export var player: Player
 @export var sprite: AnimatedSprite2D
 
+# Too lazy to photoshop... So sprint is just walk but SPEED
+@export_group("Animation")
+@export var sprint_animation_speed: float = 2
+
 var _last_dir_suffix: String = "down"
 
 func _ready() -> void:
@@ -25,12 +29,20 @@ func _process(_delta: float) -> void:
 	_update_facing(player.movement.facing_direction)
 
 	var anim_name := "%s-%s" % [state_prefix, _last_dir_suffix]
+
 	if sprite.sprite_frames.has_animation(anim_name):
 		if sprite.animation != anim_name or not sprite.is_playing():
 			sprite.play(anim_name)
 	elif sprite.sprite_frames.has_animation(state_prefix):
 		if sprite.animation != state_prefix or not sprite.is_playing():
 			sprite.play(state_prefix)
+
+	# Adjust animation playback speed... Praise the bean
+	if state_prefix == "Walk" and player.movement.is_sprinting:
+		sprite.speed_scale = sprint_animation_speed
+	else:
+		sprite.speed_scale = 1.0
+
 
 func _update_facing(dir: Vector2) -> void:
 	if dir == Vector2.ZERO:

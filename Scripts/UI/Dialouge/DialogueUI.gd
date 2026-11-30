@@ -16,7 +16,7 @@ signal skip_requested
 
 @onready var dialogue_text: RichTextLabel = $Root/DialoguePanel/MarginContainer/VBoxContainer/HBoxContainer/DialogueContent/DialogueText
 
-@onready var skip_button: Button = $Root/DialoguePanel/MarginContainer/VBoxContainer/ButtonContainer/SkipButton
+@onready var skip_button : Button = $Root/DialoguePanel/MarginContainer/VBoxContainer/ButtonContainer/SkipButton
 
 var is_typing: bool = false
 var typing_progress: float = 0.0
@@ -28,7 +28,7 @@ func _ready() -> void:
 	add_to_group("dialogue_ui")
 	DialogueManager.register_ui(self)
 
-	skip_button.pressed.connect(DialogueManager.end_dialogue)
+	skip_button.pressed.connect(_on_skip_pressed)
 
 	advance_requested.connect(DialogueManager.advance_dialogue)
 	skip_requested.connect(DialogueManager.skip_typing)
@@ -92,7 +92,10 @@ func _on_dialogue_panel_gui_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			advance_requested.emit()
 
+func _on_skip_pressed() -> void:
+	DialogueManager.end_dialogue(true)
 
+		
 func _unhandled_input(event: InputEvent) -> void:
 	if not DialogueManager.is_active:
 		return
@@ -100,3 +103,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
 		advance_requested.emit()
 		get_viewport().set_input_as_handled()
+		
+	
+	#var is_mouse_click = (
+		#event is InputEventMouseButton
+		#and event.button_index == MOUSE_BUTTON_LEFT
+		#and event.pressed
+	#)
+#
+	#if event.is_action_pressed("ui_accept") or is_mouse_click:
+		#advance_requested.emit()
+		#get_viewport().set_input_as_handled()
