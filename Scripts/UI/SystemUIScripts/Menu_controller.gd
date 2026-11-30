@@ -1,4 +1,3 @@
-
 extends Control
 
 const GAME_SCENE := "res://Scenes/Maps/Hollowed_Sanctuary.tscn"
@@ -20,9 +19,7 @@ func _ready() -> void:
 	overwrite_dialog.confirmed.connect(_on_overwrite_confirmed)
 
 
-# --------------------------------------------------
 # MAIN MENU
-# --------------------------------------------------
 
 func _on_start_pressed() -> void:
 	# Continue can be implemented later.
@@ -31,7 +28,7 @@ func _on_start_pressed() -> void:
 
 func _on_newgame_pressed() -> void:
 	print("New Game clicked")
-	debug_ui(get_tree().current_scene)
+	#debug_ui(get_tree().current_scene)
 
 	main_menu.hide()
 	save_slot_list.show()
@@ -102,22 +99,22 @@ func _start_new_game(slot_id: int) -> void:
 	# Start the game.
 	SceneLoader.load_scene(GAME_SCENE)
 
-
-func debug_ui(node: Node, depth: int = 0) -> void:
-	var indent := "  ".repeat(depth)
-
-	if node is Control:
-		var control := node as Control
-		print(
-			indent,
-			node.name,
-			" | Type: ", node.get_class(),
-			" | Size: ", control.size,
-			" | Min Size: ", control.custom_minimum_size,
-			" | Visible: ", control.visible
-		)
-	else:
-		print(indent, node.name, " | Type: ", node.get_class())
-
-	for child in node.get_children():
-		debug_ui(child, depth + 1)
+#
+#func debug_ui(node: Node, depth: int = 0) -> void:
+	#var indent := "  ".repeat(depth)
+#
+	#if node is Control:
+		#var control := node as Control
+		#print(
+			#indent,
+			#node.name,
+			#" | Type: ", node.get_class(),
+			#" | Size: ", control.size,
+			#" | Min Size: ", control.custom_minimum_size,
+			#" | Visible: ", control.visible
+		#)
+	#else:
+		#print(indent, node.name, " | Type: ", node.get_class())
+#
+	#for child in node.get_children():
+		#debug_ui(child, depth + 1)

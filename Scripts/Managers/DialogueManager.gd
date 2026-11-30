@@ -1,8 +1,8 @@
-
 extends Node
 
 signal dialogue_started
 signal dialogue_ended
+signal dialogue_completed
 signal line_changed(line: Dictionary)
 signal player_control_changed(locked: bool)
 
@@ -18,23 +18,23 @@ func register_ui(ui: DialogueUI) -> void:
 	dialogue_ui = ui
 
 
-func start_dialogue(file_path: String) -> void:
+func start_dialogue(file_path: String) -> bool:
 	if is_active:
-		return
+		return false
 
 	if dialogue_ui == null:
 		push_warning("DialogueUI is not registered!")
-		return
+		return false
 
 	if not FileAccess.file_exists(file_path):
 		push_error("Dialogue file not found: " + file_path)
-		return
+		return false
 
 	var file := FileAccess.open(file_path, FileAccess.READ)
 
 	if file == null:
 		push_error("Could not open dialogue file: " + file_path)
-		return
+		return false
 
 	var json := JSON.new()
 	var error := json.parse(file.get_as_text())
@@ -47,30 +47,30 @@ func start_dialogue(file_path: String) -> void:
 				json.get_error_message()
 			]
 		)
-		return
+		return false
 
 	var data = json.data
 
 	if not data is Dictionary:
 		push_error("Dialogue JSON must contain an object.")
-		return
-
+		return false
+		
 	if not data.has("lines") or not data["lines"] is Array:
 		push_error("Dialogue JSON must contain a lines array.")
-		return
+		return false
 
 	if data["lines"].is_empty():
 		push_warning("Dialogue contains no lines: " + file_path)
-		return
+		return false
 
 	for line in data["lines"]:
 		if not line is Dictionary:
 			push_error("Invalid dialogue line in: " + file_path)
-			return
+			return false
 
 		if not line.has("text"):
 			push_error("Dialogue line is missing text in: " + file_path)
-			return
+			return false
 
 	dialogue_data = data["lines"]
 	current_line_index = 0
@@ -80,11 +80,13 @@ func start_dialogue(file_path: String) -> void:
 
 	dialogue_started.emit()
 	display_current_line()
+	
+	return true
 
 
 func display_current_line() -> void:
 	if current_line_index >= dialogue_data.size():
-		end_dialogue()
+		end_dialogue(true)
 		return
 
 	var line: Dictionary = dialogue_data[current_line_index]
@@ -112,17 +114,20 @@ func skip_typing() -> void:
 	dialogue_ui.skip_typing()
 
 
-func end_dialogue() -> void:
+func end_dialogue(completed: bool = false) -> void:
 	if not is_active:
 		return
-
+	
 	is_active = false
-
+	
 	dialogue_data.clear()
 	current_line_index = 0
-
+	
 	dialogue_ui.hide_dialogue()
-
+	
 	player_control_changed.emit(false)
-
+	
+	if completed:
+		dialogue_completed.emit()
+		
 	dialogue_ended.emit()
