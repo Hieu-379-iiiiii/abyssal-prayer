@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://212cx2kok4kp" path="res://Assets/Tilesets/Dungeon/img/TX Props.png" id="1_ast1e"]
 [ext_resource type="Texture2D" uid="uid://b01tan8v4crvw" path="res://Assets/Tilesets/Dungeon/img/walls_floor.png" id="1_djul7"]
-[ext_resource type="Texture2D" uid="uid://cm3iokv65r4wl" path="res://Assets/Tilesets/Undead/Details.png" id="3_ngy1b"]
+[ext_resource type="Texture2D" uid="uid://cm3iokv65r4wl" path="res://Assets/Tilesets/Undead/img/Details.png" id="3_ngy1b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ngy1b"]
 texture = ExtResource("1_ast1e")

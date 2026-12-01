@@ -4,6 +4,20 @@
 [ext_resource type="TileSet" uid="uid://bpo1to65i21xi" path="res://Assets/Tilesets/Dungeon/Dungeon_BG.tres" id="1_b8gj5"]
 [ext_resource type="Script" uid="uid://ca18qhdojopm8" path="res://Scripts/Game Controller/GameController.gd" id="3_h2uyd"]
 [ext_resource type="TileSet" uid="uid://dsuj6f6rlshgu" path="res://Assets/Tilesets/Dungeon/Dungeon_decor.tres" id="3_xnxao"]
+[ext_resource type="TileSet" uid="uid://bb688f627hx4l" path="res://Assets/Tilesets/Dungeon/Dungeon_walls.tres" id="4_8yuhu"]
+[ext_resource type="Script" uid="uid://bg51j48cl5ixa" path="res://Scripts/Components/Door.gd" id="5_umjpj"]
+[ext_resource type="Script" uid="uid://0e7g7n4boaj8" path="res://Scripts/Components/InteractionComponent.gd" id="6_7pwsi"]
+[ext_resource type="Script" uid="uid://bkunn7phpato2" path="res://Scripts/Components/DialogueStage.gd" id="7_7pwsi"]
+[ext_resource type="PackedScene" uid="uid://bjdmb0g3fkehs" path="res://Scenes/Components/InteractionPrompt.tscn" id="7_mv5ab"]
+[ext_resource type="PackedScene" uid="uid://cjsk1ia0kl4b2" path="res://Scenes/SystemUI/DialogueUI.tscn" id="9_mv5ab"]
+
+[sub_resource type="Resource" id="Resource_umjpj"]
+script = ExtResource("7_7pwsi")
+dialogue_file = "res://Data/Dialogues/gate_1.json"
+metadata/_custom_type_script = "uid://bkunn7phpato2"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yuhu"]
+size = Vector2(65, 99)
 
 [node name="GrandHall" type="Node2D" unique_id=791434167]
 
@@ -17,9 +31,37 @@ tile_set = ExtResource("1_b8gj5")
 [node name="Decor_BG" type="TileMapLayer" parent="." unique_id=1067588085]
 tile_set = ExtResource("3_xnxao")
 
+[node name="Wall_BG" type="TileMapLayer" parent="." unique_id=180754585]
+tile_set = ExtResource("4_8yuhu")
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=620183022]
 visible = false
 color = Color(0.21119338, 0.27341917, 0.33998275, 1)
 
 [node name="GameController" type="Node" parent="." unique_id=1475265354]
 script = ExtResource("3_h2uyd")
+
+[node name="Door" type="Node2D" parent="." unique_id=767769830]
+position = Vector2(-145, 0)
+script = ExtResource("5_umjpj")
+target_scene_path = "uid://bq2gwmd3mdndj"
+new_global_pos = Vector2(5, 278)
+metadata/_custom_type_script = "uid://bg51j48cl5ixa"
+
+[node name="InteractionComponent" type="Area2D" parent="Door" unique_id=1792793759]
+script = ExtResource("6_7pwsi")
+object_id = "Prayer_room_gate"
+dialogue_stages = Array[ExtResource("7_7pwsi")]([SubResource("Resource_umjpj")])
+metadata/_custom_type_script = "uid://0e7g7n4boaj8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/InteractionComponent" unique_id=631343817]
+position = Vector2(-1.5, -1.5)
+shape = SubResource("RectangleShape2D_8yuhu")
+
+[node name="InteractionPrompt" parent="Door/InteractionComponent" unique_id=1522283832 instance=ExtResource("7_mv5ab")]
+offset_left = -164.0
+offset_top = -5.0
+offset_right = 56.0
+offset_bottom = 40.0
+
+[node name="DialogueUi" parent="." unique_id=903209731 instance=ExtResource("9_mv5ab")]

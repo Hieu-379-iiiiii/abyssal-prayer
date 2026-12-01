@@ -125,9 +125,11 @@ func end_dialogue(completed: bool = false) -> void:
 	
 	dialogue_ui.hide_dialogue()
 	
-	player_control_changed.emit(false)
 	
 	if completed:
 		dialogue_completed.emit()
 		
 	dialogue_ended.emit()
+	
+	await get_tree().create_timer(0.2).timeout
+	player_control_changed.emit(false)

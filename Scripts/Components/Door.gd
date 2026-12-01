@@ -3,6 +3,7 @@ extends Node2D
 
 @export_group("Destination")
 @export_file("*.tscn") var target_scene_path: String = ""
+@export var new_global_pos : Vector2 = Vector2.ZERO
 
 @export_group("Transition")
 @export var transition_enabled: bool = true
@@ -60,5 +61,6 @@ func enter_door() -> void:
 	interaction.prompt.hide()
 
 	print("Entering scene: ", target_scene_path)
-
+	
+	GameManager.player_global_pos = new_global_pos
 	SceneLoader.load_scene(target_scene_path)
