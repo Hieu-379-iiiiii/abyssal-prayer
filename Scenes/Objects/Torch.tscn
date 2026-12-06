@@ -1,19 +1,24 @@
 [gd_scene format=3 uid="uid://0sdlxn6mswgv"]
 
 [ext_resource type="SpriteFrames" uid="uid://d6p8nxbr4s62" path="res://Assets/Animations/Torch-front.tres" id="1_2bomy"]
+[ext_resource type="Material" uid="uid://gdku651h7p5w" path="res://Assets/Material/torch/torch.tres" id="1_gn6qy"]
 [ext_resource type="Texture2D" uid="uid://dbqtqgeqtbdmx" path="res://Assets/Texture/light.png" id="2_ak37a"]
+[ext_resource type="Material" uid="uid://5civphfp66s3" path="res://Assets/Material/torch/torchlight.tres" id="3_52pco"]
 
 [node name="Torch" type="Node2D" unique_id=1056376434]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1695183228]
+z_index = 2
 texture_filter = 1
+material = ExtResource("1_gn6qy")
 sprite_frames = ExtResource("1_2bomy")
 animation = &"Torch-front"
 autoplay = "Torch-front"
-frame_progress = 0.67405915
+frame_progress = 0.7057324
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=314263198]
-color = Color(0.78346974, 0.76480675, 3.85046e-07, 1)
-energy = 0.6
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2135794720]
+self_modulate = Color(0.49411765, 0.43137255, 0.23137255, 0.27058825)
+z_index = 2
+material = ExtResource("3_52pco")
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_ak37a")
-texture_scale = 0.4

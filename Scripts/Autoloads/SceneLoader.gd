@@ -9,6 +9,8 @@ var scene_path: String
 var progress: Array = []
 var use_sub_threads : bool = false 
 
+var pending_new_game_dialogue: String = ""
+
 func _ready() -> void:
 	set_process(false)
 
@@ -44,3 +46,21 @@ func _process(_delta: float) -> void:
 			loaded_resource = ResourceLoader.load_threaded_get(scene_path)
 			get_tree().change_scene_to_packed(loaded_resource)
 			load_finished.emit()
+			_try_start_new_game_dialogue()
+
+func _try_start_new_game_dialogue() -> void:
+	if pending_new_game_dialogue.is_empty():
+		return
+
+	var dialogue_path := pending_new_game_dialogue
+	pending_new_game_dialogue = ""
+
+	await get_tree().process_frame
+
+	var attempts = 0
+	while DialogueManager.dialogue_ui == null and attempts < 10:
+		await get_tree().process_frame
+		attempts += 1
+
+	if not DialogueManager.start_dialogue(dialogue_path):
+		push_warning("Failed to start New Game dialogue: " + dialogue_path)

@@ -27,12 +27,12 @@ func _on_start_pressed() -> void:
 
 
 func _on_newgame_pressed() -> void:
-	print("New Game clicked")
 	#debug_ui(get_tree().current_scene)
 
 	main_menu.hide()
 	save_slot_list.show()
 	save_slot_list.refresh_slots()
+
 
 
 func _on_setting_pressed() -> void:
@@ -42,10 +42,7 @@ func _on_setting_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
-
-# --------------------------------------------------
 # SAVE SLOT SELECTION
-# --------------------------------------------------
 
 func _on_slot_selected(slot_id: int) -> void:
 	var slot_data := SaveManager.get_slot_info(slot_id)
@@ -62,19 +59,17 @@ func _on_slot_selected(slot_id: int) -> void:
 
 		overwrite_dialog.popup_centered()
 	else:
-		# Empty slot: start immediately.
+		
+		GameManager.player_global_pos = Vector2(0, -195)
 		_start_new_game(slot_id)
 
 
 func _on_slot_back_pressed() -> void:
-	print("Back clicked")
 	save_slot_list.hide()
 	main_menu.show()
 
 
-# --------------------------------------------------
 # NEW GAME
-# --------------------------------------------------
 
 func _on_overwrite_confirmed() -> void:
 	if pending_slot_id == -1:
@@ -89,15 +84,15 @@ func _start_new_game(slot_id: int) -> void:
 
 	# Clear previous save data.
 	SaveManager.delete_slot(slot_id)
-
-	# Assign the selected slot to the new game.
 	SaveManager.active_slot = slot_id
 
 	# Reset story progression.
 	ProgressionManager.reset_progression()
-
 	# Start the game.
+	SceneLoader.pending_new_game_dialogue = GameManager.NEW_GAME_DIALOGUE_PATH
 	SceneLoader.load_scene(GAME_SCENE)
+	
+	
 
 #
 #func debug_ui(node: Node, depth: int = 0) -> void:

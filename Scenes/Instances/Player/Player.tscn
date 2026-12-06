@@ -283,7 +283,6 @@ position = Vector2(0.5, 5.5)
 shape = SubResource("RectangleShape2D_o6rod")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1576337789]
-zoom = Vector2(2, 2)
 
 [node name="InventoryComponent" type="Node" parent="." unique_id=2074400520]
 script = ExtResource("4_salew")
@@ -294,6 +293,7 @@ script = ExtResource("3_nfwxe")
 metadata/_custom_type_script = "uid://bwhpnqfvdj1qd"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1790273542]
+z_index = 1
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_nfwxe")
 animation = &"Dash-down"

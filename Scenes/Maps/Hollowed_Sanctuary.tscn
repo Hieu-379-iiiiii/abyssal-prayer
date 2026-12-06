@@ -496,7 +496,7 @@ position = Vector2(-1.5, -1.5)
 shape = SubResource("RectangleShape2D_sxbpt")
 
 [node name="InteractionPrompt" parent="Door/InteractionComponent" unique_id=1522283832 instance=ExtResource("13_jm3qo")]
-offset_left = -164.0
-offset_top = -5.0
-offset_right = 56.0
-offset_bottom = 40.0
+offset_left = -110.0
+offset_top = -1.0000002
+offset_right = 110.0
+offset_bottom = 44.0
