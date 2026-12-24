@@ -1,10 +1,12 @@
 class_name ItemData
 extends Resource
 
-@export var item_id: String
-@export var item_name: String
-@export var description: String
-@export var icon: Texture2D
+enum Category { MATERIAL, WEAPON, MAGIC_FOCUS, CONSUMABLE, QUEST }
 
+@export var id: String = ""
+@export var display_name: String = ""
+@export var icon: Texture2D
+@export var category: Category = Category.MATERIAL
 @export var max_stack: int = 99
-@export var is_stackable: bool = true
+@export var damage: int = 0
+@export var mana_cost: int = 0

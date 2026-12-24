@@ -60,7 +60,7 @@ func enter_door() -> void:
 	interaction.interaction_enabled = false
 	interaction.prompt.hide()
 
-	print("Entering scene: ", target_scene_path)
+	#print("Entering scene: ", target_scene_path)
 	
 	GameManager.player_global_pos = new_global_pos
 	SceneLoader.load_scene(target_scene_path)

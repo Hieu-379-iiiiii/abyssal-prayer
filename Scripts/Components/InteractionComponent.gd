@@ -59,6 +59,13 @@ func _on_dialogue_completed() -> void:
 	pending_stage = null
 	
 	interaction_completed.emit(completed_stage)
+	
+	if completed_stage != null:
+		if completed_stage.consume_required_items:
+			for item_id in completed_stage.required_items:
+				InventoryManager.remove_item(item_id, completed_stage.required_items[item_id])
+		for item_id in completed_stage.reward_items:
+			InventoryManager.add_item(item_id, completed_stage.reward_items[item_id])
 
 
 func _on_body_entered(body: Node2D) -> void:

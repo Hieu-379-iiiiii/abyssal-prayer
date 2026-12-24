@@ -1,15 +1,20 @@
 [gd_scene format=3 uid="uid://de0qr8hcfa8sl"]
 
 [ext_resource type="Script" uid="uid://dlw2hboujmi33" path="res://Scripts/UI/PlayerHUD.gd" id="1_a44y7"]
+[ext_resource type="PackedScene" uid="uid://bav2mw3iav88a" path="res://Scenes/SystemUI/Inventory/InventoryUI.tscn" id="2_4w7qa"]
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=363846286]
 script = ExtResource("1_a44y7")
 
 [node name="HUD" type="Control" parent="." unique_id=1622725096]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 382.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=247797874]
 modulate = Color(1, 0, 0, 1)
@@ -26,3 +31,18 @@ offset_left = 12.0
 offset_top = 44.0
 offset_right = 344.0
 offset_bottom = 71.0
+
+[node name="InventoryUI" parent="HUD" unique_id=1911192369 instance=ExtResource("2_4w7qa")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -151.0
+offset_right = -195.0
+offset_bottom = -151.0
+grow_horizontal = 2
+grow_vertical = 2
