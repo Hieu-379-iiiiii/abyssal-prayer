@@ -6,7 +6,7 @@ func _ready() -> void:
 	get_parent().add_child.call_deferred(player_instance)
 	player_instance.set_deferred("global_position", GameManager.player_global_pos)
 	
-	var player_hud := get_node_or_null("../PlayerHud") as CanvasLayer
+	var player_hud = get_node_or_null("../PlayerHud") as CanvasLayer
 	if player_hud:
 		player_hud.call_deferred("set_player", player_instance)
 
@@ -22,25 +22,25 @@ func _ready() -> void:
 
 func _walk_node(node: Node) -> void:
 	if node is Camera2D:
-		var cam := node as Camera2D
+		var cam = node as Camera2D
 		print("[Camera2D] path=", node.get_path(),
 			" enabled=", cam.enabled,
 			" zoom=", cam.zoom,
 			" global_pos=", cam.global_position)
 
 	if node is CanvasLayer:
-		var layer := node as CanvasLayer
-		print("[CanvasLayer] path=", node.get_path(),
-			" layer=", layer.layer,
-			" visible=", layer.visible,
-			" scale=", layer.scale)
+		var layer = node as CanvasLayer
+		#print("[CanvasLayer] path=", node.get_path(),
+			#" layer=", layer.layer,
+			#" visible=", layer.visible,
+			#" scale=", layer.scale)
 
 	if node is Control:
-		var ctrl := node as Control
-		var font_size := ctrl.get_theme_font_size("font_size")
-		var font_res := ctrl.get_theme_font("font")
-		var font_name := font_res.resource_path if font_res else "DEFAULT/NONE"
-		var extra := ""
+		var ctrl = node as Control
+		var font_size = ctrl.get_theme_font_size("font_size")
+		var font_res = ctrl.get_theme_font("font")
+		var font_name = font_res.resource_path if font_res else "DEFAULT/NONE"
+		var extra = ""
 		if ctrl is Label:
 			extra = " text=%s" % JSON.stringify((ctrl as Label).text)
 		elif ctrl is RichTextLabel:

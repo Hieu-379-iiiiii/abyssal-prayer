@@ -110,6 +110,18 @@ func find_item_slot(item: ItemData) -> int:
 			return i
 	return -1
 
+func has_item(item: ItemData) -> bool:
+	return get_item_count(item) > 0
+
+func get_item_count(item: ItemData) -> int:
+	if item == null:
+		return 0
+	var total := 0
+	for slot in slots:
+		if slot["item"] == item:
+			total += int(slot["quantity"])
+	return total
+
 func equip_item(item: ItemData) -> bool:
 	if not item is WeaponData:
 		return false

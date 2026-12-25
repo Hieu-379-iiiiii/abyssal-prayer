@@ -15,6 +15,8 @@ signal hotbar_swapped(from_index: int, to_index: int)
 var item: ItemData = null
 
 func _ready() -> void:
+	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	if key_label != null:
 		key_label.text = str(slot_index + 1)
 	set_equipped(false)

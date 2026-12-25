@@ -14,6 +14,7 @@ var _hotbar_items: Array[ItemData] = []
 var _selected_index: int = 0
 
 func _ready() -> void:
+	slot_count = maxi(slot_count, 1)
 	_hotbar_items.resize(slot_count)
 	_build_slots()
 	_refresh_ui()
@@ -24,6 +25,9 @@ func set_player(player_node: Player) -> void:
 		if _player.inventory.has_signal("inventory_changed"):
 			if not _player.inventory.inventory_changed.is_connected(_on_inventory_changed):
 				_player.inventory.inventory_changed.connect(_on_inventory_changed)
+		if _player.inventory.has_signal("equipment_changed"):
+			if not _player.inventory.equipment_changed.is_connected(_on_equipment_changed):
+				_player.inventory.equipment_changed.connect(_on_equipment_changed)
 		# Seed slot 0 with starter sword if already in inventory
 		if _hotbar_items[0] == null and _player.starter_sword != null:
 			_hotbar_items[0] = _player.starter_sword
@@ -49,16 +53,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		var num = event.keycode - KEY_1
 		if num >= 0 and num < _slots.size():
 			_select_slot(num)
+			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed:
+		if _slots.is_empty():
+			return
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_select_slot((_selected_index - 1 + _slots.size()) % _slots.size())
+			get_viewport().set_input_as_handled()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			_select_slot((_selected_index + 1) % _slots.size())
+			get_viewport().set_input_as_handled()
 
 func _on_slot_clicked(index: int) -> void:
 	_select_slot(index)
 
 func _select_slot(index: int) -> void:
+	if _slots.is_empty():
+		return
 	_selected_index = clampi(index, 0, _slots.size() - 1)
 	_equip_selected_slot()
 	_refresh_ui()
@@ -100,11 +111,18 @@ func _on_hotbar_swapped(from_index: int, to_index: int) -> void:
 
 func _on_inventory_changed() -> void:
 	# Clear hotbar references if an item was dropped/consumed from inventory
+	var selected_item_removed := false
 	if _player != null and _player.inventory != null and _player.inventory.has_method("has_item"):
 		for i in range(_hotbar_items.size()):
 			var it := _hotbar_items[i]
 			if it != null and not _player.inventory.has_item(it):
 				_hotbar_items[i] = null
+				selected_item_removed = selected_item_removed or i == _selected_index
+	if selected_item_removed:
+		_equip_selected_slot()
+	_refresh_ui()
+
+func _on_equipment_changed(_weapon: WeaponData) -> void:
 	_refresh_ui()
 	
 	
@@ -123,7 +141,7 @@ func _refresh_ui() -> void:
 				count = 1
 
 		_slots[i].set_slot_data(slot_item, count)
-		var is_active := (i == _selected_index) and (slot_item != null)
+		var is_active := i == _selected_index
 		_slots[i].set_equipped(is_active)
 
 	# Constant HUD indicator

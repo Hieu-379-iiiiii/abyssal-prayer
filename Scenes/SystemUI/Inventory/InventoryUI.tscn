@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ekxh0ks02714" path="res://Scripts/UI/Invetory/InventoryUI.gd" id="1_0uic1"]
 [ext_resource type="PackedScene" uid="uid://bscfu6bniynnw" path="res://Scenes/SystemUI/Inventory/InventorySlot.tscn" id="2_eumub"]
+[ext_resource type="Resource" uid="uid://dahefnn10puyr" path="res://Data/items/WeaponData/starter_sword.tres" id="3_starter"]
+[ext_resource type="Resource" uid="uid://b1ppyvtc5su8d" path="res://Data/items/WeaponData/new_resource.tres" id="4_old_sword"]
 
 [node name="InventoryUI" type="Control" unique_id=1911192369 node_paths=PackedStringArray("grid")]
 layout_mode = 3
@@ -9,6 +11,7 @@ anchors_preset = 0
 script = ExtResource("1_0uic1")
 grid = NodePath("PanelContainer/VBoxContainer/ScrollContainer/GridContainer")
 slot_scene = ExtResource("2_eumub")
+item_db = {"W_STARTER_SWORD": ExtResource("3_starter"), "W_01": ExtResource("4_old_sword")}
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1459214464]
 custom_minimum_size = Vector2(360, 280)

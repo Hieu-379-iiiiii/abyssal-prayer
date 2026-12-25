@@ -49,4 +49,3 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			inventory.equip_item(starter_sword)
 			print("Equipped -> ", starter_sword.display_name)
-			InventoryManager.add_item("W_STARTER_SWORD", 1)

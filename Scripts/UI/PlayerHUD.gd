@@ -4,6 +4,8 @@ var player: Player
 
 @onready var health_bar: ProgressBar = $HUD/HealthBar
 @onready var stamina_bar: ProgressBar = $HUD/StaminaBar
+@onready var inventory_ui: Control = $HUD/InventoryUI
+@onready var hotbar_hud: HotbarHUD = $HotbarHUD
 
 
 func set_player(new_player: Player) -> void:
@@ -22,6 +24,10 @@ func set_player(new_player: Player) -> void:
 				old_stats.stamina_changed.disconnect(_on_stamina_changed)
 	
 	player = new_player
+	if inventory_ui != null:
+		inventory_ui.set_player(player)
+	if hotbar_hud != null:
+		hotbar_hud.set_player(player)
 	
 	var stats = player.stats
 	
