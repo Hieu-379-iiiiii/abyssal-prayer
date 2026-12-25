@@ -15,6 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=247797874]
 modulate = Color(1, 0, 0, 1)
@@ -23,6 +24,7 @@ offset_left = 6.0
 offset_top = 6.0
 offset_right = 432.0
 offset_bottom = 33.0
+mouse_filter = 2
 
 [node name="StaminaBar" type="ProgressBar" parent="HUD" unique_id=577610667]
 modulate = Color(0, 1, 1, 1)
@@ -31,6 +33,7 @@ offset_left = 12.0
 offset_top = 44.0
 offset_right = 344.0
 offset_bottom = 71.0
+mouse_filter = 2
 
 [node name="InventoryUI" parent="HUD" unique_id=1911192369 instance=ExtResource("2_4w7qa")]
 visible = false

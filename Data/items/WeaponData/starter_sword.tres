@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dahefnn10puyr"]
+
+[ext_resource type="Texture2D" uid="uid://dfsaep8y8t8jc" path="res://Assets/UI_elements/items/Item__00.png" id="1_54wxn"]
+[ext_resource type="Script" uid="uid://dn0qb4itmp8xs" path="res://Scripts/Resources/Items/WeaponData.gd" id="1_weapon"]
+[ext_resource type="Texture2D" uid="uid://ih5r3ni6qpms" path="res://Assets/Sprites/items/WEAPON_dagger.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54wxn"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg5a4"]
+atlas = ExtResource("2_sheet")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atlnt"]
+atlas = ExtResource("2_sheet")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tte18"]
+atlas = ExtResource("2_sheet")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opr6r"]
+atlas = ExtResource("2_sheet")
+region = Rect2(320, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wird5"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t62p8"]
+atlas = ExtResource("2_sheet")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65n0e"]
+atlas = ExtResource("2_sheet")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6ucm"]
+atlas = ExtResource("2_sheet")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej3sg"]
+atlas = ExtResource("2_sheet")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2xxp"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gutxn"]
+atlas = ExtResource("2_sheet")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5v4xx"]
+atlas = ExtResource("2_sheet")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6mxq"]
+atlas = ExtResource("2_sheet")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_geypi"]
+atlas = ExtResource("2_sheet")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nl6rb"]
+animations = [{
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_54wxn")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_bg5a4")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_atlnt")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_tte18")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_opr6r")
+}],
+"loop": 1,
+"name": &"Attack-down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_wird5")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_t62p8")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_65n0e")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_u6ucm")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_ej3sg")
+}],
+"loop": 1,
+"name": &"Attack-left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_b2xxp")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_gutxn")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_5v4xx")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_e6mxq")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_geypi")
+}],
+"loop": 1,
+"name": &"Attack-top",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_weapon")
+weapon_frames = SubResource("SpriteFrames_nl6rb")
+weapon_spritesheet = ExtResource("2_sheet")
+id = "W_STARTER_SWORD"
+display_name = "Starter Sword"
+icon = ExtResource("1_54wxn")
+category = 1
+is_stackable = false
+max_stack = 1
+damage = 20

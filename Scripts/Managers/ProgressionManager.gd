@@ -23,7 +23,7 @@ func advance_interaction_step(object_id: String) -> void:
 
 func set_flag(flag: String, value: bool = true) -> void:
 	flags[flag] = value
-	print("Progression updated: ", flag, " = ", value)
+	#print("Progression updated: ", flag, " = ", value)
 
 
 func get_flag(flag: String, default_value: bool = false) -> bool:

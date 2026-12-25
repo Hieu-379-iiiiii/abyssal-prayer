@@ -2,33 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dn0qb4itmp8xs" path="res://Scripts/Resources/Items/WeaponData.gd" id="1_4jyre"]
 [ext_resource type="Texture2D" uid="uid://dfsaep8y8t8jc" path="res://Assets/UI_elements/items/Item__00.png" id="1_cud2d"]
-[ext_resource type="Texture2D" uid="uid://ih5r3ni6qpms" path="res://Assets/Sprites/items/WEAPON_dagger.png" id="3_5vujc"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7d2dh"]
-atlas = ExtResource("3_5vujc")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jlf5w"]
-atlas = ExtResource("3_5vujc")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_v4dyx"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7d2dh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jlf5w")
-}],
-"loop": 1,
-"name": &"front",
-"speed": 5.0
-}]
+[sub_resource type="SpriteFrames" id="SpriteFrames_h3f3n"]
 
 [resource]
 script = ExtResource("1_4jyre")
-weapon_sprite_frames = SubResource("SpriteFrames_v4dyx")
+weapon_frames = SubResource("SpriteFrames_h3f3n")
 id = "W_01"
 display_name = "Old sword"
 icon = ExtResource("1_cud2d")
