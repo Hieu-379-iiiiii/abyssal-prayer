@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://crqlbsnp2f17f"]
+
+[node name="HotbarSlot" type="PanelContainer" unique_id=466238367]
+
+[node name="EquippedFrame" type="Panel" parent="." unique_id=1114387513]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1778803484]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="KeyLabel" type="Label" parent="." unique_id=1768982098]
+layout_mode = 2
+
+[node name="CountLabel" type="Label" parent="." unique_id=883033090]
+layout_mode = 2

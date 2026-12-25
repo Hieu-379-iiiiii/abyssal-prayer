@@ -20,7 +20,6 @@ func _ready() -> void:
 	#_walk_node(get_tree().current_scene)
 	#print("=== END DEBUG DUMP ===")
 
-
 func _walk_node(node: Node) -> void:
 	if node is Camera2D:
 		var cam := node as Camera2D
