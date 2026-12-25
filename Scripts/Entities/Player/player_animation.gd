@@ -13,6 +13,7 @@ var _last_dir_suffix: String = "down"
 var _is_attacking: bool = false
 
 func _ready() -> void:
+	print("after error")
 	if player == null:
 		player = get_parent() as Player
 	if sprite != null:

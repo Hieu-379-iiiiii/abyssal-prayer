@@ -106,7 +106,8 @@ func _on_inventory_changed() -> void:
 			if it != null and not _player.inventory.has_item(it):
 				_hotbar_items[i] = null
 	_refresh_ui()
-
+	
+	
 func _refresh_ui() -> void:
 	var equipped_weapon: WeaponData = null
 	if _player != null and _player.inventory != null:
@@ -114,7 +115,14 @@ func _refresh_ui() -> void:
 
 	for i in range(_slots.size()):
 		var slot_item := _hotbar_items[i]
-		_slots[i].set_item(slot_item)
+		var count := 0
+		if slot_item != null and _player != null and _player.inventory != null:
+			if _player.inventory.has_method("get_item_count"):
+				count = int(_player.inventory.get_item_count(slot_item))
+			else:
+				count = 1
+
+		_slots[i].set_slot_data(slot_item, count)
 		var is_active := (i == _selected_index) and (slot_item != null)
 		_slots[i].set_equipped(is_active)
 

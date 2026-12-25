@@ -10,6 +10,7 @@ signal hotbar_swapped(from_index: int, to_index: int)
 @onready var icon_rect: TextureRect = $Icon
 @onready var key_label: Label = $KeyLabel
 @onready var equipped_frame: Panel = $EquippedFrame # Highlight border / indicator
+@onready var count_label: Label = $CountLabel
 
 var item: ItemData = null
 
@@ -69,3 +70,10 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 		var from_idx := int(data.get("index", -1))
 		if from_idx != -1 and from_idx != slot_index:
 			hotbar_swapped.emit(from_idx, slot_index)
+
+func set_slot_data(new_item: ItemData, count: int) -> void:
+	set_item(new_item)
+	if count_label != null:
+		var show_count := new_item != null and count > 1
+		count_label.text = str(count) if show_count else ""
+		count_label.visible = show_count
