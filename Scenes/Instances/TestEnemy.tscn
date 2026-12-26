@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bo5i4mycfcf3b"]
+ 
+[ext_resource type="Script" uid="uid://dq68bxa1mf4s8" path="res://Scripts/Entities/TestEnemy.gd" id="1_run3d"]
+ 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6rod"]
+size = Vector2(40, 41)
+ 
+[node name="TestEnemy" type="CharacterBody2D" unique_id=642550880]
+z_index = 2
+motion_mode = 1
+script = ExtResource("1_run3d")
+move_speed = 80.0
+ 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2144715727]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(1, 0, 0, 1)
+ 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=916759247]
+shape = SubResource("RectangleShape2D_o6rod")
+ 
+[node name="RepathTimer" type="Timer" parent="." unique_id=210360951]
+process_callback = 0
+wait_time = 0.5
+autostart = true
+ 
+[node name="MemoryTimer" type="Timer" parent="." unique_id=99749571]
+wait_time = 5.0
+one_shot = true

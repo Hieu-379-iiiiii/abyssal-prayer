@@ -1,3 +1,4 @@
+
 class_name InteractionComponent
 extends Area2D
 
@@ -13,10 +14,9 @@ signal interaction_completed(stage: DialogueStage)
 
 @onready var prompt: Control = $InteractionPrompt
 
-var player_in_range: bool = false
+var player_in_range = false
 
-
-var awaiting_completion: bool = false
+var awaiting_completion = false
 var pending_stage: DialogueStage = null
 var pending_completion_flags: Array[String] = []
 
@@ -32,50 +32,72 @@ func _ready() -> void:
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
 
 
+# --------------------------------------------------
+# Dialogue events
+# --------------------------------------------------
+
 func _on_dialogue_started() -> void:
 	prompt.hide()
 
 
 func _on_dialogue_ended() -> void:
 	awaiting_completion = false
-	pending_completion_flags.clear()
 	pending_stage = null
+	pending_completion_flags.clear()
 
-	if player_in_range and interaction_enabled:
-		prompt.show()
+	_update_prompt()
 
 
 func _on_dialogue_completed() -> void:
 	if not awaiting_completion:
 		return
-		
+
+	var completed_stage = pending_stage
+
+	# Apply progression flags.
 	for flag in pending_completion_flags:
 		ProgressionManager.set_flag(flag)
-		
-	var completed_stage := pending_stage
-	
-	awaiting_completion = false
-	pending_completion_flags.clear()
-	pending_stage = null
-	
-	interaction_completed.emit(completed_stage)
-	
-	if completed_stage != null:
-		if completed_stage.consume_required_items:
-			for item_id in completed_stage.required_items:
-				InventoryManager.remove_item(item_id, completed_stage.required_items[item_id])
-		for item_id in completed_stage.reward_items:
-			InventoryManager.add_item(item_id, completed_stage.reward_items[item_id])
 
+	# Clear pending state.
+	awaiting_completion = false
+	pending_stage = null
+	pending_completion_flags.clear()
+
+	# Notify listeners.
+	interaction_completed.emit(completed_stage)
+
+	# Apply stage rewards and costs.
+	if completed_stage == null:
+		return
+
+	_apply_stage_items(completed_stage)
+
+
+func _apply_stage_items(stage: DialogueStage) -> void:
+	if stage.consume_required_items:
+		for item_id in stage.required_items:
+			InventoryManager.remove_item(
+				item_id,
+				stage.required_items[item_id]
+			)
+
+	for item_id in stage.reward_items:
+		InventoryManager.add_item(
+			item_id,
+			stage.reward_items[item_id]
+		)
+
+
+# --------------------------------------------------
+# Player detection
+# --------------------------------------------------
 
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 
 	player_in_range = true
-
-	if interaction_enabled and not DialogueManager.is_active:
-		prompt.show()
+	_update_prompt()
 
 
 func _on_body_exited(body: Node2D) -> void:
@@ -86,58 +108,85 @@ func _on_body_exited(body: Node2D) -> void:
 	prompt.hide()
 
 
+func _update_prompt() -> void:
+	var should_show = (
+		player_in_range
+		and interaction_enabled
+		and not DialogueManager.is_active
+	)
+
+	prompt.visible = should_show
+
+
+# --------------------------------------------------
+# Input
+# --------------------------------------------------
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not interaction_enabled:
+	if not event.is_action_pressed("interact"):
 		return
 
-	if not player_in_range:
+	if not interaction_enabled or not player_in_range:
 		return
 
 	if DialogueManager.is_active:
 		return
 
-	if event.is_action_pressed("interact"):
-		start_interaction()
-		get_viewport().set_input_as_handled()
+	start_interaction()
+	get_viewport().set_input_as_handled()
+
+
+
+# Interaction
 
 
 func start_interaction() -> void:
-	var selected_stage: DialogueStage = null
+	var stage = _get_available_stage()
 
-	# Find the first stage whose conditions are satisfied.
-	for stage in dialogue_stages:
-		if stage == null:
-			continue
-
-		if stage.can_play():
-			selected_stage = stage
-			break
-
-	# No matching stage: use Dialogue 0 if available.
-	if selected_stage == null:
-		if block_dialogue_file.is_empty():
-			print("No available dialogue for: ", object_id)
-			return
-
-		DialogueManager.start_dialogue(block_dialogue_file)
+	# No available stage: play fallback dialogue.
+	if stage == null:
+		_start_block_dialogue()
 		return
 
-	if selected_stage.dialogue_file.is_empty():
+	# Validate dialogue file.
+	if stage.dialogue_file.is_empty():
 		push_warning(
-            "Dialogue file missing for stage %d: %s"
-			% [selected_stage.dialogue_id, object_id]
+			"Missing dialogue file for stage %d: %s"
+			% [stage.dialogue_id, object_id]
 		)
 		return
 
-	pending_stage = selected_stage
-	pending_completion_flags = selected_stage.completion_flags.duplicate()
+	# Prepare completion data.
+	pending_stage = stage
+	pending_completion_flags = stage.completion_flags.duplicate()
 	awaiting_completion = true
-	
-	if not DialogueManager.start_dialogue(selected_stage.dialogue_file):
-		awaiting_completion = false
-		pending_completion_flags.clear()
+
+	# Start dialogue.
+	if not DialogueManager.start_dialogue(stage.dialogue_file):
+		_clear_pending_interaction()
+
+
+func _get_available_stage() -> DialogueStage:
+	for stage in dialogue_stages:
+		if stage != null and stage.can_play():
+			return stage
+
+	return null
+
+
+func _start_block_dialogue() -> void:
+	if block_dialogue_file.is_empty():
+		print("No available dialogue for: ", object_id)
+		return
+
+	DialogueManager.start_dialogue(block_dialogue_file)
+
+
+func _clear_pending_interaction() -> void:
+	awaiting_completion = false
+	pending_stage = null
+	pending_completion_flags.clear()
 
 
 func interact() -> void:
-	#print("Interacting with: ", object_id)
 	start_interaction()

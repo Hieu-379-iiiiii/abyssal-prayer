@@ -2,7 +2,7 @@ class_name DialogueUI
 extends CanvasLayer
 
 signal advance_requested
-signal skip_requested
+#signal skip_requested
 
 @export_group("Text Animation")
 @export var typing_speed: float = 35.0

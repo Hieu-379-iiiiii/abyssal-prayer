@@ -56,13 +56,13 @@ func try_attack(aim_dir: Vector2) -> void:
 	var serial = _attack_serial
 	_hit_targets.clear()
 
-	var dir := aim_dir
+	var dir = aim_dir
 	if dir == Vector2.ZERO:
 		dir = player.movement.facing_direction
 	if dir == Vector2.ZERO:
 		dir = Vector2.DOWN
 
-	var cardinal := _to_cardinal_4(dir)
+	var cardinal = _to_cardinal_4(dir)
 
 	# Determine whether the body has an attack clip before play_attack can emit
 	# its immediate no-animation fallback signal.
@@ -70,19 +70,19 @@ func try_attack(aim_dir: Vector2) -> void:
 	if anim_controller != null:
 		anim_controller.play_attack(cardinal)
 
-	var suffix := anim_controller.get_facing_suffix() if anim_controller != null else "down"
-	var flip_x := anim_controller.is_facing_flipped() if anim_controller != null else false
+	var suffix = anim_controller.get_facing_suffix() if anim_controller != null else "down"
+	var flip_x = anim_controller.is_facing_flipped() if anim_controller != null else false
 	var weapon: WeaponData = player.inventory.equipped_weapon
 	_swing_damage = weapon.damage if weapon != null else unarmed_damage
-	var active_time := unarmed_duration
-	var weapon_animation_available := false
+	var active_time = unarmed_duration
+	var weapon_animation_available = false
 
 	if weapon != null:
 		active_time = maxf(weapon.hitbox_active_time, 0.05)
 		_cooldown_timer = maxf(weapon.attack_cooldown, 0.0)
 		var frames = weapon.get_weapon_frames()
 		var animation_name = "Attack-%s" % suffix
-		if weapon_sprite != null and frames != null and frames.has_animation(animation_name):
+		if weapon_sprite != null and frames != null and frames.has_animation(animation_name): 
 			weapon_sprite.sprite_frames = frames
 			weapon_sprite.flip_h = flip_x
 			weapon_sprite.offset.x = flip_offset_x if flip_x else 0.0

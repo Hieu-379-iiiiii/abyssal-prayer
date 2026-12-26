@@ -1,4 +1,3 @@
-
 class_name PlayerMovement
 extends Node
 
@@ -65,7 +64,7 @@ func physics_update(delta: float) -> void:
 
 
 func _process_movement() -> void:
-	var input_direction := Input.get_vector(
+	var input_direction = Input.get_vector(
 		"ui_left",
 		"ui_right",
 		"ui_up",
@@ -80,7 +79,7 @@ func _process_movement() -> void:
 		and input_direction != Vector2.ZERO
 	)
 
-	var current_speed := player.move_speed
+	var current_speed = player.move_speed
 
 	if is_sprinting:
 		current_speed *= sprint_speed_multiplier

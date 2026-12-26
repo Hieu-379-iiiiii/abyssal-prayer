@@ -40,7 +40,7 @@ func _build_slots() -> void:
 	_slots.clear()
 
 	for i in range(slot_count):
-		var slot := slot_scene.instantiate() as HotbarSlot
+		var slot = slot_scene.instantiate() as HotbarSlot
 		slot.slot_index = i
 		slot.slot_clicked.connect(_on_slot_clicked)
 		slot.item_dropped.connect(_on_item_dropped_from_inventory)
@@ -102,7 +102,7 @@ func _on_item_dropped_from_inventory(inv_slot: Control, to_hotbar_index: int) ->
 	_refresh_ui()
 
 func _on_hotbar_swapped(from_index: int, to_index: int) -> void:
-	var tmp := _hotbar_items[from_index]
+	var tmp = _hotbar_items[from_index]
 	_hotbar_items[from_index] = _hotbar_items[to_index]
 	_hotbar_items[to_index] = tmp
 	if _selected_index == from_index or _selected_index == to_index:
@@ -111,10 +111,10 @@ func _on_hotbar_swapped(from_index: int, to_index: int) -> void:
 
 func _on_inventory_changed() -> void:
 	# Clear hotbar references if an item was dropped/consumed from inventory
-	var selected_item_removed := false
+	var selected_item_removed = false
 	if _player != null and _player.inventory != null and _player.inventory.has_method("has_item"):
 		for i in range(_hotbar_items.size()):
-			var it := _hotbar_items[i]
+			var it = _hotbar_items[i]
 			if it != null and not _player.inventory.has_item(it):
 				_hotbar_items[i] = null
 				selected_item_removed = selected_item_removed or i == _selected_index
@@ -132,8 +132,8 @@ func _refresh_ui() -> void:
 		equipped_weapon = _player.inventory.equipped_weapon
 
 	for i in range(_slots.size()):
-		var slot_item := _hotbar_items[i]
-		var count := 0
+		var slot_item = _hotbar_items[i]
+		var count = 0
 		if slot_item != null and _player != null and _player.inventory != null:
 			if _player.inventory.has_method("get_item_count"):
 				count = int(_player.inventory.get_item_count(slot_item))
@@ -141,7 +141,7 @@ func _refresh_ui() -> void:
 				count = 1
 
 		_slots[i].set_slot_data(slot_item, count)
-		var is_active := i == _selected_index
+		var is_active = i == _selected_index
 		_slots[i].set_equipped(is_active)
 
 	# Constant HUD indicator

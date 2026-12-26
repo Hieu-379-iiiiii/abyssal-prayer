@@ -19,32 +19,33 @@ func _ready() -> void:
 	#print("Canvas transform: ", get_viewport().get_canvas_transform())
 	#_walk_node(get_tree().current_scene)
 	#print("=== END DEBUG DUMP ===")
+#
+#func _walk_node(node: Node) -> void:
+	#if node is Camera2D:
+		#var cam = node as Camera2D
+		#print("[Camera2D] path=", node.get_path(),
+			#" enabled=", cam.enabled,
+			#" zoom=", cam.zoom,
+			#" global_pos=", cam.global_position)
 
-func _walk_node(node: Node) -> void:
-	if node is Camera2D:
-		var cam = node as Camera2D
-		print("[Camera2D] path=", node.get_path(),
-			" enabled=", cam.enabled,
-			" zoom=", cam.zoom,
-			" global_pos=", cam.global_position)
-
-	if node is CanvasLayer:
-		var layer = node as CanvasLayer
+	#if node is CanvasLayer:
+		#var layer = node as CanvasLayer
 		#print("[CanvasLayer] path=", node.get_path(),
 			#" layer=", layer.layer,
 			#" visible=", layer.visible,
 			#" scale=", layer.scale)
 
-	if node is Control:
-		var ctrl = node as Control
-		var font_size = ctrl.get_theme_font_size("font_size")
-		var font_res = ctrl.get_theme_font("font")
-		var font_name = font_res.resource_path if font_res else "DEFAULT/NONE"
-		var extra = ""
-		if ctrl is Label:
-			extra = " text=%s" % JSON.stringify((ctrl as Label).text)
-		elif ctrl is RichTextLabel:
-			extra = " rtl_text=%s" % JSON.stringify((ctrl as RichTextLabel).text)
+	#if node is Control:
+		#var ctrl = node as Control
+		#var font_size = ctrl.get_theme_font_size("font_size")
+		#var font_res = ctrl.get_theme_font("font")
+		#var font_name = font_res.resource_path if font_res else "DEFAULT/NONE"
+		#var extra = ""
+		#
+		#if ctrl is Label:
+			#extra = " text=%s" % JSON.stringify((ctrl as Label).text)
+		#elif ctrl is RichTextLabel:
+			#extra = " rtl_text=%s" % JSON.stringify((ctrl as RichTextLabel).text)
 
 		#print("[Control:%s] path=%s visible=%s pos=%s gpos=%s size=%s scale=%s z_index=%s z_rel=%s font_size=%s font=%s%s" % [
 			#ctrl.get_class(),
@@ -61,5 +62,5 @@ func _walk_node(node: Node) -> void:
 			#extra
 		#])
 
-	for child in node.get_children():
-		_walk_node(child)
+	#for child in node.get_children():
+		#_walk_node(child)

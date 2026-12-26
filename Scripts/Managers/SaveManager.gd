@@ -5,8 +5,8 @@ signal save_completed(slot_id: int)
 signal save_failed(slot_id: int, reason: String)
 signal autosave_requested(reason: String)
 
-const SAVE_DIRECTORY := "user://saves/"
-const SLOT_COUNT := 3
+const SAVE_DIRECTORY = "user://saves/"
+const SLOT_COUNT = 3
 
 var active_slot: int = -1
 
@@ -38,7 +38,7 @@ func delete_slot(slot_id: int) -> void:
 	if not is_valid_slot(slot_id):
 		return
 
-	var path := get_slot_path(slot_id)
+	var path = get_slot_path(slot_id)
 
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(
@@ -55,13 +55,13 @@ func save_slot(slot_id: int, data: Dictionary) -> bool:
 	if not is_valid_slot(slot_id):
 		return false
 
-	var save_data := data.duplicate(true)
+	var save_data = data.duplicate(true)
 
 	save_data["version"] = 1
 	save_data["metadata"] = save_data.get("metadata", {})
 	save_data["metadata"]["last_saved"] = Time.get_unix_time_from_system()
 
-	var file := FileAccess.open(
+	var file = FileAccess.open(
 		get_slot_path(slot_id),
 		FileAccess.WRITE
 	)
@@ -86,7 +86,7 @@ func load_slot(slot_id: int, set_active: bool = true) -> Dictionary:
 	if not slot_exists(slot_id):
 		return {}
 
-	var file := FileAccess.open(
+	var file = FileAccess.open(
 		get_slot_path(slot_id),
 		FileAccess.READ
 	)
@@ -117,7 +117,7 @@ func get_slot_info(slot_id: int) -> Dictionary:
 			"slot_id": slot_id
 		}
 
-	var data := load_slot(slot_id, false)
+	var data = load_slot(slot_id, false)
 
 	if data.is_empty():
 		return {

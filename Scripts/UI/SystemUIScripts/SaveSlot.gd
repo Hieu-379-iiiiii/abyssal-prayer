@@ -46,7 +46,7 @@ func _show_occupied_slot(data: Dictionary) -> void:
 	var timestamp: float = data.get("last_saved", 0)
 
 	if timestamp > 0:
-		var date := Time.get_datetime_dict_from_unix_time(
+		var date = Time.get_datetime_dict_from_unix_time(
 			int(timestamp)
 		)
 
@@ -64,11 +64,13 @@ func _show_occupied_slot(data: Dictionary) -> void:
 
 
 func format_playtime(seconds: float) -> String:
-	var total := int(seconds)
+	var total = int(seconds)
 
-	var hours := total / 3600
-	var minutes := (total % 3600) / 60
-	var remaining := total % 60
+	@warning_ignore("integer_division")
+	var hours = total / 3600
+	@warning_ignore("integer_division")
+	var minutes = (total % 3600) / 60
+	var remaining = total % 60
 
 	return "%02d:%02d:%02d" % [
 		hours,
