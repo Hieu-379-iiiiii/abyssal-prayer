@@ -19,8 +19,8 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 	if item == null or amount <= 0:
 		return false
 
-	var can_stack := is_stackable_item(item)
-	var stack_limit := get_item_stack_limit(item)
+	var can_stack = is_stackable_item(item)
+	var stack_limit = get_item_stack_limit(item)
 	if not can_stack:
 		item.is_stackable = false
 		item.max_stack = 1
@@ -37,7 +37,7 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 						inventory_changed.emit()
 						return true
 
-	var added_any := false
+	var added_any = false
 	for slot in slots:
 		if slot["item"] == null:
 			var added: int = mini(amount, stack_limit)
@@ -116,7 +116,7 @@ func has_item(item: ItemData) -> bool:
 func get_item_count(item: ItemData) -> int:
 	if item == null:
 		return 0
-	var total := 0
+	var total = 0
 	for slot in slots:
 		if slot["item"] == item:
 			total += int(slot["quantity"])
@@ -125,7 +125,7 @@ func get_item_count(item: ItemData) -> int:
 func equip_item(item: ItemData) -> bool:
 	if not item is WeaponData:
 		return false
-	var idx := find_item_slot(item)
+	var idx = find_item_slot(item)
 	if idx == -1:
 		return false
 	if equipped_weapon == item and equipped_slot_index == idx:

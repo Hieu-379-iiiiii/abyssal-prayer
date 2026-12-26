@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://ckr6pdewh5tap"]
-
-[node name="Node2D" type="Node2D" unique_id=1184323761]
-
-[node name="Map" type="Node" parent="." unique_id=1346057810]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="Map" unique_id=288172278]

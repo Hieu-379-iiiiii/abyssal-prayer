@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://0sdlxn6mswgv"]
 
 [ext_resource type="SpriteFrames" uid="uid://d6p8nxbr4s62" path="res://Assets/Animations/Torch-front.tres" id="1_2bomy"]
-[ext_resource type="Material" uid="uid://gdku651h7p5w" path="res://Assets/Material/torch/torch.tres" id="1_gn6qy"]
-[ext_resource type="Texture2D" uid="uid://dbqtqgeqtbdmx" path="res://Assets/Texture/light.png" id="2_ak37a"]
-[ext_resource type="Material" uid="uid://5civphfp66s3" path="res://Assets/Material/torch/torchlight.tres" id="3_52pco"]
+[ext_resource type="Material" uid="uid://gdku651h7p5w" path="res://Assets/Materials/torch/torch.tres" id="1_gn6qy"]
+[ext_resource type="Texture2D" uid="uid://dbqtqgeqtbdmx" path="res://Assets/Textures/light.png" id="2_ak37a"]
+[ext_resource type="Material" uid="uid://5civphfp66s3" path="res://Assets/Materials/torch/torchlight.tres" id="3_52pco"]
 
 [node name="Torch" type="Node2D" unique_id=1056376434]
 

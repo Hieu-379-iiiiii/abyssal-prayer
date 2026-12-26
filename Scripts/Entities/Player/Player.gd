@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 	if camera == null:
 		return
  
-	var target_zoom := sprint_zoom if movement.is_sprinting else normal_zoom
+	var target_zoom = sprint_zoom if movement.is_sprinting else normal_zoom
  
 	camera.zoom = camera.zoom.lerp(
 		target_zoom,

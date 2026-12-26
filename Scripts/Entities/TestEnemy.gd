@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 	if home_node != null and is_instance_valid(home_node):
 		home_pos = home_node.global_position
  
-	var can_see := _has_line_of_sight()
+	var can_see = _has_line_of_sight()
 	if can_see:
 		last_known_player_pos = player.global_position
 		_has_seen_player_once = true
@@ -183,21 +183,21 @@ func _pick_new_patrol_point() -> void:
 		patrol_target = home_pos
 		return
  
-	var center_cell := nav_grid.world_to_cell(home_pos)
+	var center_cell = nav_grid.world_to_cell(home_pos)
 	var candidates: Array[Vector2i] = []
  
 	for dx in range(-patrol_radius_tiles, patrol_radius_tiles + 1):
 		for dy in range(-patrol_radius_tiles, patrol_radius_tiles + 1):
 			if dx == 0 and dy == 0:
 				continue
-			var cell := center_cell + Vector2i(dx, dy)
+			var cell = center_cell + Vector2i(dx, dy)
 			if not nav_grid.grid.is_in_boundsv(cell):
 				continue
 			if nav_grid.grid.is_point_solid(cell):
 				continue
 			if _is_cell_near_wall(cell):
 				continue
-			var candidate_world := nav_grid.cell_to_world(cell)
+			var candidate_world = nav_grid.cell_to_world(cell)
 			if _is_segment_clear_of_walls(home_pos, candidate_world):
 				candidates.append(cell)
  
@@ -206,7 +206,7 @@ func _pick_new_patrol_point() -> void:
 		_dbg("No clear patrol cell around home; staying at home_pos")
 		return
  
-	var chosen := candidates[randi() % candidates.size()]
+	var chosen = candidates[randi() % candidates.size()]
 	patrol_target = nav_grid.cell_to_world(chosen)
 	_build_path_to(patrol_target)
 	_dbg("Patrol -> cell %s (%s), pts=%d" % [chosen, patrol_target, path.size()])
@@ -219,8 +219,8 @@ func _is_cell_near_wall(cell: Vector2i) -> bool:
 	return false
  
 func _is_segment_clear_of_walls(a: Vector2, b: Vector2) -> bool:
-	var space_state := get_world_2d().direct_space_state
-	var query := PhysicsRayQueryParameters2D.create(a, b, wall_collision_mask)
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(a, b, wall_collision_mask)
 	var excluded: Array[RID] = [get_rid()]
 	# The player is the target, not a wall, so the ray must pass through it
 	if player is CollisionObject2D and is_instance_valid(player):
@@ -245,14 +245,14 @@ func _follow_path_or_direct() -> void:
 	if path.is_empty():
 		# Fallback if NavGrid returned empty while chasing with LOS
 		if state == State.CHASE and player != null and is_instance_valid(player):
-			var to_p := player.global_position - global_position
+			var to_p = player.global_position - global_position
 			movement_direction = to_p.normalized() if to_p.length() > arrive_distance else Vector2.ZERO
 		else:
 			movement_direction = Vector2.ZERO
 		return
  
-	var target := path[0]
-	var to_target := target - global_position
+	var target = path[0]
+	var to_target = target - global_position
 	if to_target.length() <= arrive_distance:
 		path.remove_at(0)
 		if path.is_empty():
@@ -266,7 +266,7 @@ func _follow_path_or_direct() -> void:
 func _try_attack_player() -> void:
 	if player == null or not is_instance_valid(player) or _attack_cd > 0.0:
 		return
-	var dist := global_position.distance_to(player.global_position)
+	var dist = global_position.distance_to(player.global_position)
 	if dist > attack_range:
 		return
 	if not _is_segment_clear_of_walls(global_position, player.global_position):
@@ -281,7 +281,7 @@ func _try_attack_player() -> void:
 		player.stats.take_damage(attack_damage)
  
 	# Small self-recoil so the cube doesn't sit glued inside the player
-	var away := (global_position - player.global_position).normalized()
+	var away = (global_position - player.global_position).normalized()
 	_knockback_vel = away * self_knockback_force
  
 func _on_repath_timeout() -> void:
@@ -309,7 +309,7 @@ func take_damage(amount: float) -> void:
 	super.take_damage(amount)
 	_dbg("Took %.1f dmg -> hp=%.1f/%.1f" % [amount, current_health, max_health])
 	if player != null and is_instance_valid(player) and not is_dead:
-		var away := (global_position - player.global_position).normalized()
+		var away = (global_position - player.global_position).normalized()
 		_knockback_vel = away * (self_knockback_force * 1.2)
 		last_known_player_pos = player.global_position
 		_set_state(State.CHASE, "aggroed by hit")
@@ -325,7 +325,7 @@ func _on_died() -> void:
 func _has_line_of_sight() -> bool:
 	if player == null or not is_instance_valid(player):
 		return false
-	var to_player := player.global_position - global_position
+	var to_player = player.global_position - global_position
 	if to_player.length() > sight_range:
 		return false
 	return _is_segment_clear_of_walls(global_position, player.global_position)

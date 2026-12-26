@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xyu3xmaav4v2"]
 
 [ext_resource type="Texture2D" uid="uid://c8kfvv6xcrjs2" path="res://Assets/Tilesets/Dungeon/img/fire_animation2.png" id="1_kh48m"]
-[ext_resource type="Material" uid="uid://gdku651h7p5w" path="res://Assets/Material/torch/torch.tres" id="1_wuyqe"]
+[ext_resource type="Material" uid="uid://gdku651h7p5w" path="res://Assets/Materials/torch/torch.tres" id="1_wuyqe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kh48m"]
 atlas = ExtResource("1_kh48m")

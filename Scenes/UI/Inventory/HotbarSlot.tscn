@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://crqlbsnp2f17f"]
+
+[ext_resource type="Script" uid="uid://crxba6h6xra0v" path="res://Scripts/UI/Inventory/HotbarSlot.gd" id="1_cywb8"]
+
+[node name="HotbarSlot" type="PanelContainer" unique_id=466238367]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+script = ExtResource("1_cywb8")
+
+[node name="EquippedFrame" type="Panel" parent="." unique_id=1114387513]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1778803484]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="KeyLabel" type="Label" parent="." unique_id=1768982098]
+layout_mode = 2
+
+[node name="CountLabel" type="Label" parent="." unique_id=883033090]
+layout_mode = 2

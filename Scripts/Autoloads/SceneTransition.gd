@@ -3,7 +3,7 @@ extends Node
 signal progress_changed(progress)
 signal load_finished
 
-var loading_screen : PackedScene = preload("res://Scenes/SystemUI/LoadingScreen.tscn")
+var loading_screen : PackedScene = preload("res://Scenes/UI/Screens/LoadingScreen.tscn")
 var loaded_resource: PackedScene
 var scene_path: String
 var progress: Array = []
@@ -52,7 +52,7 @@ func _try_start_new_game_dialogue() -> void:
 	if pending_new_game_dialogue.is_empty():
 		return
 
-	var dialogue_path := pending_new_game_dialogue
+	var dialogue_path = pending_new_game_dialogue
 	pending_new_game_dialogue = ""
 
 	await get_tree().process_frame

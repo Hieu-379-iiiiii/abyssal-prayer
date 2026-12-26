@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://de0qr8hcfa8sl"]
+
+[ext_resource type="Script" uid="uid://dlw2hboujmi33" path="res://Scripts/UI/PlayerHUD.gd" id="1_a44y7"]
+[ext_resource type="PackedScene" uid="uid://bav2mw3iav88a" path="res://Scenes/UI/Inventory/InventoryUI.tscn" id="2_4w7qa"]
+[ext_resource type="Script" uid="uid://cvctltqebsocc" path="res://Scripts/UI/Inventory/HotbarHUD.gd" id="3_xumhp"]
+[ext_resource type="PackedScene" uid="uid://crqlbsnp2f17f" path="res://Scenes/UI/Inventory/HotbarSlot.tscn" id="4_pbxn0"]
+
+[node name="PlayerHud" type="CanvasLayer" unique_id=363846286]
+script = ExtResource("1_a44y7")
+
+[node name="HUD" type="Control" parent="." unique_id=1622725096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=247797874]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 432.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD" unique_id=577610667]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 44.0
+offset_right = 344.0
+offset_bottom = 71.0
+mouse_filter = 2
+
+[node name="InventoryUI" parent="HUD" unique_id=1911192369 instance=ExtResource("2_4w7qa")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -151.0
+offset_right = -195.0
+offset_bottom = -151.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HotbarHUD" type="Control" parent="." unique_id=1654869915]
+custom_minimum_size = Vector2(456, 80)
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -228.0
+offset_top = -92.0
+offset_right = 228.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_xumhp")
+slot_scene = ExtResource("4_pbxn0")
+
+[node name="EquippedBanner" type="HBoxContainer" parent="HotbarHUD" unique_id=55420723]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -132.0
+offset_right = 120.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Icon" type="TextureRect" parent="HotbarHUD/EquippedBanner" unique_id=1063865610]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HotbarHUD/EquippedBanner" unique_id=1534688730]
+layout_mode = 2
+text = "Equipped: Unarmed"
+
+[node name="MarginContainer" type="MarginContainer" parent="HotbarHUD" unique_id=566716838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HotbarHUD/MarginContainer" unique_id=1690396570]
+layout_mode = 2
+alignment = 1

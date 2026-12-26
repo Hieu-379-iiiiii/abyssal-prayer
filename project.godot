@@ -37,8 +37,8 @@ folder_colors={
 "res://Scenes/": "green",
 "res://Scripts/": "red",
 "res://Scripts/Components/": "orange",
-"res://Scripts/Entities/": "yellow",
-"res://Scripts/Game Controller/": "orange"
+"res://Scripts/Controllers/": "orange",
+"res://Scripts/Entities/": "yellow"
 }
 
 [input]
