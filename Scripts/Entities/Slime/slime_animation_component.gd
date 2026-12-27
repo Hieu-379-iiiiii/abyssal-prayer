@@ -52,6 +52,7 @@ func play_attack(anim_name: StringName) -> void:
 	if attack_hitbox != null:
 		attack_hitbox.scale.x = float(facing_sign)
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(anim_name):
+		sprite.sprite_frames.set_animation_loop(anim_name, false)
 		sprite.play(anim_name)
 	else:
 		_is_playing_attack = false
@@ -76,6 +77,7 @@ func play_dead() -> void:
 	if sprite == null:
 		return
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(&"Dead"):
+		sprite.sprite_frames.set_animation_loop(&"Dead", false)
 		sprite.play(&"Dead")
 		if dead_hold_last_frame:
 			await sprite.animation_finished

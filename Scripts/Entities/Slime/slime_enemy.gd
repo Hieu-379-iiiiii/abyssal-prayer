@@ -16,7 +16,7 @@ enum State { PATROL, CHASE, SEARCH, RETURN_HOME, ATTACKING }
 
 @export_group("Hop & Rest Movement")
 @export var hop_speed_multiplier: float = 1.1
-@export var hop_duration: float = 1
+@export var hop_duration: float = 1.5
 @export var rest_duration_min: float = 0.45
 @export var rest_duration_max: float = 0.90
 @export var out_of_mana_rest_time: float = 1.0
@@ -28,7 +28,7 @@ enum State { PATROL, CHASE, SEARCH, RETURN_HOME, ATTACKING }
 
 @export_group("Attacks (Highest Cost First)")
 @export var attacks: Array[SlimeAttackData] = []
-@export var telegraph_modulate: Color = Color(1.25, 0.55, 0.55, 1.0)
+#@export var telegraph_modulate: Color = Color(1.25, 0.55, 0.55, 1.0)
 @export var self_knockback_force: float = 120.0
 
 @export_group("Perception & Memory")
@@ -44,7 +44,7 @@ enum State { PATROL, CHASE, SEARCH, RETURN_HOME, ATTACKING }
 
 @onready var repath_timer: Timer = get_node_or_null("RepathTimer")
 @onready var memory_timer: Timer = get_node_or_null("MemoryTimer")
-@onready var anim_comp: SlimeAnimationComponent = get_node_or_null("AnimationComponent")
+@onready var anim_comp: SlimeAnimationComponent = get_node_or_null("SlimeAnimationComponent")
 @onready var detection_area: Area2D = get_node_or_null("AttackDetectionArea")
 @onready var attack_hitbox: Area2D = get_node_or_null("AttackHitbox")
 @onready var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
@@ -356,8 +356,8 @@ func _try_start_highest_attack() -> bool:
 		attack_hitbox.scale = Vector2(float(anim_comp.facing_sign if anim_comp != null else 1), 1.0) * chosen.hitbox_scale
 		attack_hitbox.monitoring = false
 
-	if sprite != null:
-		sprite.modulate = telegraph_modulate
+	#if sprite != null:
+		#sprite.modulate = telegraph_modulate
 
 	_set_state(State.ATTACKING, "using %s (mana=%.1f)" % [chosen.attack_name, current_mana])
 	_dbg("Attack %s | dmg=%.1f | cost=%.1f | rem_mana=%.1f" % [chosen.attack_name, chosen.damage, chosen.mana_cost, current_mana])
@@ -418,7 +418,7 @@ func _apply_attack_to_node(node: Node) -> void:
 	if not target.is_in_group(player_group):
 		return
 
-	var id := target.get_instance_id()
+	var id = target.get_instance_id()
 	if _hit_targets_this_swing.has(id):
 		return
 	_hit_targets_this_swing[id] = true
@@ -429,7 +429,7 @@ func _apply_attack_to_node(node: Node) -> void:
 		target.stats.take_damage(_active_attack.damage)
 
 	if target is Node2D:
-		var away := (global_position - (target as Node2D).global_position).normalized()
+		var away = (global_position - (target as Node2D).global_position).normalized()
 		_knockback_vel = away * self_knockback_force
 
 func _on_detection_body_entered(body: Node) -> void:

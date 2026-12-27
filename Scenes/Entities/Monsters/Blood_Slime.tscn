@@ -44,9 +44,8 @@ scale = Vector2(0.4, 0.4)
 motion_mode = 1
 script = ExtResource("1_sm5kr")
 attacks = Array[ExtResource("2_64umi")]([SubResource("Resource_sm5kr"), SubResource("Resource_64umi"), SubResource("Resource_xb061")])
-nav_grid_path = NodePath("RepathTimer")
-player_path = NodePath("MemoryTimer")
-move_speed = 100.0
+sight_range = 200.0
+move_speed = 20.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1080080316]
 position = Vector2(3, -50)
