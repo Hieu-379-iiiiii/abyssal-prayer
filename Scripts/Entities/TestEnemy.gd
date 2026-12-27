@@ -203,13 +203,13 @@ func _pick_new_patrol_point() -> void:
  
 	if candidates.is_empty():
 		patrol_target = home_pos
-		_dbg("No clear patrol cell around home; staying at home_pos")
+		#_dbg("No clear patrol cell around home; staying at home_pos")
 		return
  
 	var chosen = candidates[randi() % candidates.size()]
 	patrol_target = nav_grid.cell_to_world(chosen)
 	_build_path_to(patrol_target)
-	_dbg("Patrol -> cell %s (%s), pts=%d" % [chosen, patrol_target, path.size()])
+	#_dbg("Patrol -> cell %s (%s), pts=%d" % [chosen, patrol_target, path.size()])
  
 func _is_cell_near_wall(cell: Vector2i) -> bool:
 	for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
@@ -238,8 +238,8 @@ func _build_path_to(goal_world: Vector2) -> void:
 		path.remove_at(0)
 	if nav_grid.debug_enabled:
 		nav_grid.set_debug_path(get_instance_id(), path)
-	if path.is_empty():
-		_dbg("EMPTY path from %s to %s" % [global_position, goal_world])
+	#if path.is_empty():
+		#_dbg("EMPTY path from %s to %s" % [global_position, goal_world])
  
 func _follow_path_or_direct() -> void:
 	if path.is_empty():
@@ -273,7 +273,7 @@ func _try_attack_player() -> void:
 		return
  
 	_attack_cd = attack_cooldown
-	_dbg("HIT player (dist=%.1f, dmg=%.1f)" % [dist, attack_damage])
+	#_dbg("HIT player (dist=%.1f, dmg=%.1f)" % [dist, attack_damage])
  
 	if player.has_method("take_damage"):
 		player.take_damage(attack_damage)
@@ -307,7 +307,7 @@ func _on_memory_timeout() -> void:
  
 func take_damage(amount: float) -> void:
 	super.take_damage(amount)
-	_dbg("Took %.1f dmg -> hp=%.1f/%.1f" % [amount, current_health, max_health])
+	#_dbg("Took %.1f dmg -> hp=%.1f/%.1f" % [amount, current_health, max_health])
 	if player != null and is_instance_valid(player) and not is_dead:
 		var away = (global_position - player.global_position).normalized()
 		_knockback_vel = away * (self_knockback_force * 1.2)

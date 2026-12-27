@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCENE := "res://Scenes/Levels/Hollowed_Sanctuary.tscn"
+const GAME_SCENE = "res://Scenes/Levels/Cathedral_basement.tscn"
 
 @onready var main_menu: Control = $Control
 @onready var save_slot_list: Control = $SaveSlotList

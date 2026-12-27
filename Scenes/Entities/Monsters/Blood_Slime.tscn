@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://o48pfa6w76dx"]
+
+[ext_resource type="SpriteFrames" uid="uid://cw0vcyjvkg8ds" path="res://Assets/Animations/Slime.tres" id="1_mtlfj"]
+[ext_resource type="Script" uid="uid://pmmiox6hjrw6" path="res://Scripts/Entities/Slime/slime_enemy.gd" id="1_sm5kr"]
+[ext_resource type="Script" uid="uid://dfcdxrvcwqyw5" path="res://Scripts/Entities/Slime/slime_attack_data.gd" id="2_64umi"]
+[ext_resource type="Script" uid="uid://c64tk4xgmdobd" path="res://Scripts/Entities/Slime/slime_animation_component.gd" id="2_g4oy3"]
+
+[sub_resource type="Resource" id="Resource_sm5kr"]
+script = ExtResource("2_64umi")
+mana_cost = 10.0
+trigger_range = 20.0
+metadata/_custom_type_script = "uid://dfcdxrvcwqyw5"
+
+[sub_resource type="Resource" id="Resource_64umi"]
+script = ExtResource("2_64umi")
+attack_name = &"Attack_2_right"
+animation_name = &"Attack_2_right"
+damage = 15.0
+mana_cost = 20.0
+trigger_range = 20.0
+metadata/_custom_type_script = "uid://dfcdxrvcwqyw5"
+
+[sub_resource type="Resource" id="Resource_xb061"]
+script = ExtResource("2_64umi")
+attack_name = &"Attack_3_right"
+animation_name = &"Attack_3_right"
+damage = 20.0
+mana_cost = 30.0
+trigger_range = 20.0
+metadata/_custom_type_script = "uid://dfcdxrvcwqyw5"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scblv"]
+size = Vector2(47, 42)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o6rod"]
+radius = 43.56604
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6rod"]
+size = Vector2(21, 60)
+
+[node name="BloodSlime" type="CharacterBody2D" unique_id=903852392]
+z_index = 1
+scale = Vector2(0.4, 0.4)
+motion_mode = 1
+script = ExtResource("1_sm5kr")
+attacks = Array[ExtResource("2_64umi")]([SubResource("Resource_sm5kr"), SubResource("Resource_64umi"), SubResource("Resource_xb061")])
+nav_grid_path = NodePath("RepathTimer")
+player_path = NodePath("MemoryTimer")
+move_speed = 100.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1080080316]
+position = Vector2(3, -50)
+sprite_frames = ExtResource("1_mtlfj")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.259926
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763037247]
+position = Vector2(0.5, -7)
+shape = SubResource("RectangleShape2D_scblv")
+
+[node name="RepathTimer" type="Timer" parent="." unique_id=1482658161]
+process_callback = 0
+wait_time = 0.5
+autostart = true
+
+[node name="MemoryTimer" type="Timer" parent="." unique_id=1186871436]
+wait_time = 5.0
+one_shot = true
+
+[node name="SlimeAnimationComponent" type="Node" parent="." unique_id=1097110741]
+script = ExtResource("2_g4oy3")
+metadata/_custom_type_script = "uid://c64tk4xgmdobd"
+
+[node name="AttackDetectionArea" type="Area2D" parent="." unique_id=403479184]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackDetectionArea" unique_id=1180289773]
+shape = SubResource("CircleShape2D_o6rod")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1481362899]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=917784369]
+position = Vector2(37.5, -5)
+shape = SubResource("RectangleShape2D_o6rod")

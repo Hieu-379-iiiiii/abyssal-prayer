@@ -12,7 +12,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7sp8y")
-on_starting_file = "res://Data/Dialogue/OnNewGame_0.json"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=175277423]
 layout_mode = 1
