@@ -2,7 +2,7 @@ class_name NavGrid
 extends Node2D
 
 @export var wall_layer: TileMapLayer
-@export var debug_enabled: bool = true:
+@export var debug_enabled: bool = false:
 	set(value):
 		debug_enabled = value
 		queue_redraw()
