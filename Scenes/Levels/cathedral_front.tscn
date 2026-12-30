@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://0e7g7n4boaj8" path="res://Scripts/Components/InteractionComponent.gd" id="11_xb061"]
 [ext_resource type="Script" uid="uid://bkunn7phpato2" path="res://Scripts/Components/DialogueStage.gd" id="12_r7len"]
 [ext_resource type="PackedScene" uid="uid://bjdmb0g3fkehs" path="res://Scenes/Components/InteractionPrompt.tscn" id="13_jpx8w"]
+[ext_resource type="Shader" uid="uid://dku43kgyrcu4j" path="res://Assets/Textures/outside_shader.gdshader" id="14_r7len"]
 [ext_resource type="PackedScene" uid="uid://o48pfa6w76dx" path="res://Scenes/Entities/Monsters/Blood_Slime.tscn" id="14_xb061"]
 
 [sub_resource type="Resource" id="Resource_rjk8i"]
@@ -21,6 +22,16 @@ metadata/_custom_type_script = "uid://bkunn7phpato2"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_im4ft"]
 size = Vector2(75, 29)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r7aql"]
+shader = ExtResource("14_r7len")
+shader_parameter/void_color = Color(0, 0, 0, 1)
+shader_parameter/mist_color = Color(0.08, 0.06, 0.14, 1)
+shader_parameter/vein_color = Color(0.15640011, 0.03474424, 0.2065511, 1)
+shader_parameter/spore_color = Color(0.06901835, 0.35523263, 0.3095405, 1)
+shader_parameter/mist_speed = 0.03
+shader_parameter/pulse_speed = 1.2
+shader_parameter/pixel_size = 4.0
 
 [node name="Node2D" type="Node2D" unique_id=1184323761]
 
@@ -96,3 +107,14 @@ home_node_path = NodePath("../Slime_hive")
 
 [node name="Slime_hive" type="Node2D" parent="." unique_id=908237997]
 position = Vector2(583, -321)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1540559893]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=724607029]
+material = SubResource("ShaderMaterial_r7aql")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
