@@ -32,6 +32,7 @@ shader_parameter/spore_color = Color(0.06901835, 0.35523263, 0.3095405, 1)
 shader_parameter/mist_speed = 0.03
 shader_parameter/pulse_speed = 1.2
 shader_parameter/pixel_size = 4.0
+shader_parameter/anim_fps = 15.0
 
 [node name="Node2D" type="Node2D" unique_id=1184323761]
 

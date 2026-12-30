@@ -4,11 +4,14 @@ extends Control
 @export var slot_scene: PackedScene
 @export var item_db: Dictionary = {}
 
+@onready var close_button: Button = $PanelContainer/VBoxContainer/CloseButton
+
 var player: Player
 
 
 func _ready() -> void:
 	InventoryManager.inventory_changed.connect(refresh)
+	close_button.pressed.connect(_close_inventory)
 	refresh()
 
 
@@ -76,7 +79,14 @@ func _add_slot(item: ItemData, quantity: int, fallback_id: String = "") -> void:
 	slot.setup(item, quantity, fallback_id)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory"):
 		visible = not visible
+		if not visible:
+			get_viewport().gui_release_focus()
 		get_viewport().set_input_as_handled()
+
+
+func _close_inventory() -> void:
+	visible = false
+	get_viewport().gui_release_focus()

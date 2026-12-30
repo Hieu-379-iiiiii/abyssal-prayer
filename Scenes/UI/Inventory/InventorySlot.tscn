@@ -6,6 +6,7 @@
 custom_minimum_size = Vector2(64, 64)
 offset_right = 29.0
 offset_bottom = 28.0
+focus_mode = 0
 script = ExtResource("1_6cyys")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2043917474]
