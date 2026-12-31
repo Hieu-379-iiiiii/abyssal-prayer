@@ -3,6 +3,7 @@ extends Node
 
 signal health_changed(current: float, maximum: float)
 signal stamina_changed(current: float, maximum: float)
+signal mana_changed(current: float, maximum: float)
 signal died
 
 @export_group("Health")
@@ -12,12 +13,16 @@ signal died
 @export var max_stamina: float = 100.0 # Default base max stamina
 @export var stamina_regen: float = 20.0
 
+@export_group("Mana")
+@export var max_mana: float = 100.0
+
 # Runtime maximums (can be modified by buffs, equipment, or skills)
 var current_max_health: float
 var current_max_stamina: float
 
 var current_health: float
 var current_stamina: float
+var current_mana: float
 
 var is_dead: bool = false
 
@@ -27,9 +32,11 @@ func _ready() -> void:
 	current_max_stamina = max_stamina
 	current_health = current_max_health
 	current_stamina = current_max_stamina
+	current_mana = max_mana
 	
 	health_changed.emit(current_health, current_max_health)
 	stamina_changed.emit(current_stamina, current_max_stamina)
+	mana_changed.emit(current_mana, max_mana)
 
 func _process(delta: float) -> void:
 	regenerate_stamina(delta)
@@ -55,6 +62,13 @@ func heal(amount: float) -> void:
 	
 	current_health = minf(current_health + amount, current_max_health)
 	health_changed.emit(current_health, current_max_health)
+
+
+func restore_mana(amount: float) -> void:
+	if is_dead or amount <= 0.0:
+		return
+	current_mana = minf(current_mana + amount, max_mana)
+	mana_changed.emit(current_mana, max_mana)
 
 
 # STAMINA

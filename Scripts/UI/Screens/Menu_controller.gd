@@ -5,6 +5,7 @@ const GAME_SCENE = "res://Scenes/Levels/Cathedral_basement.tscn"
 @onready var main_menu: Control = $Control
 @onready var save_slot_list: Control = $SaveSlotList
 @onready var overwrite_dialog: ConfirmationDialog = $OverwriteConfirmation
+@onready var continue_button: Button = $Control/HBoxContainer/VBoxContainer/Start
 
 var pending_slot_id: int = -1
 
@@ -12,6 +13,7 @@ var pending_slot_id: int = -1
 func _ready() -> void:
 	save_slot_list.hide()
 	overwrite_dialog.hide()
+	continue_button.disabled = SaveManager.get_latest_slot_id() == -1
 
 	save_slot_list.slot_selected.connect(_on_slot_selected)
 	save_slot_list.back_pressed.connect(_on_slot_back_pressed)
@@ -22,8 +24,19 @@ func _ready() -> void:
 # MAIN MENU
 
 func _on_start_pressed() -> void:
-	# Continue can be implemented later.
-	pass
+	var slot_id := SaveManager.get_latest_slot_id()
+	if slot_id < 0:
+		return
+	var data := SaveManager.load_slot(slot_id)
+	var game_data: Dictionary = data.get("game", {})
+	var saved_scene := str(game_data.get("scene", ""))
+	if saved_scene.is_empty() or not ResourceLoader.exists(saved_scene):
+		push_warning("The selected save has no valid gameplay scene.")
+		return
+	SaveManager.active_slot = slot_id
+	GameManager.player_global_pos = game_data.get("position", Vector2.ZERO)
+	SceneLoader.pending_restore_data = data
+	SceneLoader.load_scene(saved_scene)
 
 
 func _on_newgame_pressed() -> void:
@@ -88,6 +101,8 @@ func _start_new_game(slot_id: int) -> void:
 
 	# Reset story progression.
 	ProgressionManager.reset_progression()
+	InventoryManager.load_save_data({})
+	SceneLoader.pending_restore_data.clear()
 	# Start the game.
 	SceneLoader.pending_new_game_dialogue = GameManager.NEW_GAME_DIALOGUE_PATH
 	SceneLoader.load_scene(GAME_SCENE)

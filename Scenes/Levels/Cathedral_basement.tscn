@@ -444,6 +444,7 @@ scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("1_4u2i2")
 
 [node name="PlayerHud" parent="." unique_id=363846286 instance=ExtResource("2_dwjre")]
+visible = false
 
 [node name="Background_Map" type="TileMapLayer" parent="." unique_id=719376497]
 position = Vector2(0, 848)

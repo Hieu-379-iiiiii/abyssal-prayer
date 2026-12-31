@@ -2,6 +2,7 @@ class_name PlayerAnimation
 extends Node
  
 signal attack_animation_finished
+signal death_animation_finished
  
 @export var player: Player
 @export var sprite: AnimatedSprite2D
@@ -11,6 +12,7 @@ signal attack_animation_finished
  
 var _last_dir_suffix: String = "down"
 var _is_attacking: bool = false
+var _death_animation_complete: bool = false
  
 func _ready() -> void:
 	print("after error")
@@ -56,12 +58,27 @@ func _process(_delta: float) -> void:
 	if player == null or sprite == null or sprite.sprite_frames == null:
 		return
  
-	if _is_attacking:
+	if player.stats.is_dead:
+		_is_attacking = false
+		if _death_animation_complete:
+			return
+	elif _is_attacking:
 		return
  
 	var state_prefix = "Idle"
 	if player.stats.is_dead:
-		state_prefix = "Death"
+		var death_animation := "Die"
+		if not sprite.sprite_frames.has_animation(death_animation):
+			death_animation = "Die-%s" % _last_dir_suffix
+		if sprite.sprite_frames.has_animation(death_animation):
+			if sprite.animation != death_animation:
+				sprite.sprite_frames.set_animation_loop(death_animation, false)
+				sprite.play(death_animation)
+			elif not sprite.is_playing():
+				return
+		else:
+			sprite.stop()
+		return
 	elif player.movement.is_dashing:
 		state_prefix = "Dash"
 	elif player.velocity.length() > 1.0:
@@ -76,9 +93,6 @@ func _process(_delta: float) -> void:
 	elif sprite.sprite_frames.has_animation(state_prefix):
 		if sprite.animation != state_prefix or not sprite.is_playing():
 			sprite.play(state_prefix)
-	elif state_prefix == "Death":
-		sprite.stop() # no death animation yet, so don't keep walking in place
- 
 	if state_prefix == "Walk" and player.movement.is_sprinting:
 		sprite.speed_scale = sprint_animation_speed
 	else:
@@ -103,6 +117,10 @@ func _suffix_for_direction(dir: Vector2) -> String:
 	return "down" if dir.y >= 0.0 else "top"
  
 func _on_sprite_animation_finished() -> void:
+	if String(sprite.animation).begins_with("Die"):
+		_death_animation_complete = true
+		death_animation_finished.emit()
+		return
 	if not _is_attacking:
 		return
 	var anim = String(sprite.animation)

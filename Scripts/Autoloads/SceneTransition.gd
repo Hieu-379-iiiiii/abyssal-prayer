@@ -10,11 +10,24 @@ var progress: Array = []
 var use_sub_threads : bool = false 
 
 var pending_new_game_dialogue: String = ""
+var pending_restore_data: Dictionary = {}
 
 func _ready() -> void:
 	set_process(false)
 
 func load_scene(_scene_path: String) -> void:
+	var destination_path := _scene_path
+	if destination_path.begins_with("uid://"):
+		destination_path = ResourceUID.get_id_path(ResourceUID.text_to_id(destination_path))
+	if SceneLoader.pending_restore_data.is_empty():
+		var current_scene = get_tree().current_scene
+		if current_scene != null and current_scene.scene_file_path.begins_with("res://Scenes/Levels/"):
+			var save_scene = destination_path if destination_path.begins_with("res://Scenes/Levels/") else ""
+			var transition_data := SaveManager.build_game_data(save_scene)
+			if SaveManager.is_valid_slot(SaveManager.active_slot):
+				SaveManager.save_slot(SaveManager.active_slot, transition_data)
+			if destination_path.begins_with("res://Scenes/Levels/"):
+				SceneLoader.pending_restore_data = transition_data
 	scene_path = _scene_path
 	
 	var new_load_screen = loading_screen.instantiate()

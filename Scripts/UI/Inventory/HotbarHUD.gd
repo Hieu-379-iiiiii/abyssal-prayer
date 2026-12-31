@@ -5,7 +5,7 @@ extends Control
 @export var slot_scene: PackedScene # Scene with HotbarSlot.gd
 
 @onready var slots_container: HBoxContainer = $MarginContainer/HBoxContainer
-@onready var equipped_indicator_label: Label = $EquippedBanner/Label # Constant HUD readout
+#@onready var equipped_indicator_label: Label = $EquippedBanner/Label # Constant HUD readout
 
 var _player: Player = null
 var _slots: Array[HotbarSlot] = []
@@ -27,10 +27,20 @@ func set_player(player_node: Player) -> void:
 		if _player.inventory.has_signal("equipment_changed"):
 			if not _player.inventory.equipment_changed.is_connected(_on_equipment_changed):
 				_player.inventory.equipment_changed.connect(_on_equipment_changed)
-		# Seed slot 0 with starter sword if already in inventory
-		if _hotbar_items[0] == null and _player.starter_sword != null:
-			_hotbar_items[0] = _player.starter_sword
-		_equip_selected_slot()
+		# Populate empty quick slots from the first inventory slots.
+		for inventory_slot in _player.inventory.slots:
+			var item := inventory_slot.get("item") as ItemData
+			if item == null or _hotbar_items.has(item):
+				continue
+			var empty_slot := _hotbar_items.find(null)
+			if empty_slot == -1:
+				break
+			_hotbar_items[empty_slot] = item
+		if _player.inventory.equipped_weapon != null:
+			var equipped_index := _hotbar_items.find(_player.inventory.equipped_weapon)
+			if equipped_index >= 0:
+				_selected_index = equipped_index
+				_equip_selected_slot()
 	_refresh_ui()
 
 func _build_slots() -> void:
@@ -49,6 +59,10 @@ func _build_slots() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_Q:
+			_use_selected_item()
+			get_viewport().set_input_as_handled()
+			return
 		var num = event.keycode - KEY_1
 		if num >= 0 and num < _slots.size():
 			_select_slot(num)
@@ -82,6 +96,14 @@ func _equip_selected_slot() -> void:
 	else:
 		if _player.inventory.has_method("unequip_weapon"):
 			_player.inventory.unequip_weapon()
+
+
+func _use_selected_item() -> void:
+	if _player == null or _player.inventory == null:
+		return
+	var item := _hotbar_items[_selected_index]
+	if item != null and item.category == ItemData.Category.CONSUMABLE:
+		_player.use_consumable(item)
 
 func _on_item_dropped_from_inventory(inv_slot: Control, to_hotbar_index: int) -> void:
 	if inv_slot == null or not ("item" in inv_slot):
@@ -142,10 +164,3 @@ func _refresh_ui() -> void:
 		_slots[i].set_slot_data(slot_item, count)
 		var is_active = i == _selected_index
 		_slots[i].set_equipped(is_active)
-
-	# Constant HUD indicator
-	if equipped_indicator_label != null:
-		if equipped_weapon != null:
-			equipped_indicator_label.text = "Equipped: %s" % equipped_weapon.display_name
-		else:
-			equipped_indicator_label.text = "Equipped: Unarmed"

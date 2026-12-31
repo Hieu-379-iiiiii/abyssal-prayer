@@ -70,7 +70,7 @@ text = "Chơi mới"
 [node name="Start" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=1858217250]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Chơi"
+text = "Tiếp tục"
 
 [node name="Setting" type="Button" parent="Control/HBoxContainer/VBoxContainer" unique_id=2041640578]
 layout_mode = 2
