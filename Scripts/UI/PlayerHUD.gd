@@ -75,7 +75,7 @@ func update_stamina(current: float, maximum: float) -> void:
 
 
 func _on_death_animation_finished() -> void:
-	death_message.text = "You have fallen."
+	death_message.text = "Bạn đã chết"
 	death_overlay.show()
 	respawn_button.grab_focus()
 

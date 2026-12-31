@@ -37,7 +37,7 @@ offset_right = 344.0
 offset_bottom = 71.0
 mouse_filter = 2
 
-[node name="ManaBar" type="ProgressBar" parent="HUD"]
+[node name="ManaBar" type="ProgressBar" parent="HUD" unique_id=1833741489]
 modulate = Color(0.2, 0.45, 1, 1)
 layout_mode = 0
 offset_left = 18.0
@@ -90,7 +90,7 @@ grow_vertical = 2
 layout_mode = 2
 alignment = 1
 
-[node name="DeathOverlay" type="Control" parent="." ]
+[node name="DeathOverlay" type="Control" parent="." unique_id=123823445]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -98,9 +98,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Shade" type="ColorRect" parent="DeathOverlay"]
+[node name="Shade" type="ColorRect" parent="DeathOverlay" unique_id=1042530691]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -109,7 +108,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.72)
 
-[node name="CenterContainer" type="CenterContainer" parent="DeathOverlay"]
+[node name="CenterContainer" type="CenterContainer" parent="DeathOverlay" unique_id=1820259541]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -117,25 +116,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="DeathOverlay/CenterContainer"]
+[node name="Panel" type="PanelContainer" parent="DeathOverlay/CenterContainer" unique_id=1010846656]
 custom_minimum_size = Vector2(360, 220)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DeathOverlay/CenterContainer/Panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="DeathOverlay/CenterContainer/Panel" unique_id=171028978]
 layout_mode = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="Message" type="Label" parent="DeathOverlay/CenterContainer/Panel/VBoxContainer"]
+[node name="Message" type="Label" parent="DeathOverlay/CenterContainer/Panel/VBoxContainer" unique_id=1829447633]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "You have fallen."
+text = "Bạn đã chết"
 horizontal_alignment = 1
 
-[node name="RespawnButton" type="Button" parent="DeathOverlay/CenterContainer/Panel/VBoxContainer"]
+[node name="RespawnButton" type="Button" parent="DeathOverlay/CenterContainer/Panel/VBoxContainer" unique_id=1778997694]
 layout_mode = 2
 text = "Respawn"
 
-[node name="MenuButton" type="Button" parent="DeathOverlay/CenterContainer/Panel/VBoxContainer"]
+[node name="MenuButton" type="Button" parent="DeathOverlay/CenterContainer/Panel/VBoxContainer" unique_id=598626909]
 layout_mode = 2
-text = "Back to Menu"
+text = "Về Menu"
