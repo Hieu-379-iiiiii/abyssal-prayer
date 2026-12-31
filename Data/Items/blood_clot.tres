@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://ctw4sod8vla5u" path="res://Assets/UI/items/blood_clot.png" id="1_icon"]
+[ext_resource type="Script" path="res://Scripts/Resources/Items/ItemData.gd" id="2_item_data"]
+
+[resource]
+script = ExtResource("2_item_data")
+id = "M_BLOOD_CLOT"
+display_name = "Blood Clot"
+icon = ExtResource("1_icon")
+category = 0
+is_stackable = true
+max_stack = 99

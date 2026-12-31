@@ -1,5 +1,7 @@
 class_name Player
 extends Entity
+
+const ITEM_PICKUP_SCENE: PackedScene = preload("res://Scenes/Items/pickupitem.tscn")
  
 @onready var stats: StatsComponent = $StatsComponent
 @onready var inventory: InventoryComponent = $InventoryComponent
@@ -29,6 +31,35 @@ func take_damage(amount: float) -> void:
  
 func heal(amount: float) -> void:
 	stats.heal(amount)
+
+func collect_item(item: ItemData, amount: int = 1) -> int:
+	if inventory == null:
+		return amount
+	return inventory.add_item_with_remainder(item, amount)
+
+func drop_inventory_item(slot_index: int, world_position: Vector2) -> bool:
+	if inventory == null or slot_index < 0 or slot_index >= inventory.slots.size():
+		return false
+	var slot: Dictionary = inventory.slots[slot_index]
+	var item: ItemData = slot.get("item")
+	var quantity := int(slot.get("quantity", 0))
+	if item == null or quantity <= 0 or not inventory.remove_item(slot_index, quantity):
+		return false
+
+	var pickup := ITEM_PICKUP_SCENE.instantiate() as ItemPickup
+	if pickup == null:
+		inventory.add_item(item, quantity)
+		return false
+	pickup.item_data = item
+	pickup.amount = quantity
+	var world := get_tree().current_scene
+	if world == null:
+		inventory.add_item(item, quantity)
+		pickup.free()
+		return false
+	world.add_child(pickup)
+	pickup.global_position = world_position
+	return true
  
 func _physics_process(delta: float) -> void:
 	movement.physics_update(delta)

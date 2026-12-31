@@ -6,7 +6,6 @@ extends Control
 
 @onready var slots_container: HBoxContainer = $MarginContainer/HBoxContainer
 @onready var equipped_indicator_label: Label = $EquippedBanner/Label # Constant HUD readout
-@onready var equipped_indicator_icon: TextureRect = $EquippedBanner/Icon
 
 var _player: Player = null
 var _slots: Array[HotbarSlot] = []
@@ -150,6 +149,3 @@ func _refresh_ui() -> void:
 			equipped_indicator_label.text = "Equipped: %s" % equipped_weapon.display_name
 		else:
 			equipped_indicator_label.text = "Equipped: Unarmed"
-	if equipped_indicator_icon != null:
-		equipped_indicator_icon.texture = equipped_weapon.icon if (equipped_weapon != null and "icon" in equipped_weapon) else null
-		equipped_indicator_icon.visible = equipped_indicator_icon.texture != null

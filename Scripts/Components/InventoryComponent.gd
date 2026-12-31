@@ -18,12 +18,15 @@ func _ready() -> void:
 func add_item(item: ItemData, amount: int = 1) -> bool:
 	if item == null or amount <= 0:
 		return false
+	return add_item_with_remainder(item, amount) == 0
+
+func add_item_with_remainder(item: ItemData, amount: int = 1) -> int:
+	if item == null or amount <= 0:
+		return maxi(amount, 0)
 
 	var can_stack = is_stackable_item(item)
 	var stack_limit = get_item_stack_limit(item)
-	if not can_stack:
-		item.is_stackable = false
-		item.max_stack = 1
+	var original_amount := amount
 
 	if can_stack:
 		for slot in slots:
@@ -35,7 +38,7 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 					amount -= added
 					if amount <= 0:
 						inventory_changed.emit()
-						return true
+						return 0
 
 	var added_any = false
 	for slot in slots:
@@ -47,11 +50,11 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 			added_any = true
 			if amount <= 0:
 				inventory_changed.emit()
-				return true
+				return 0
 
-	if added_any or amount > 0:
+	if added_any or amount != original_amount:
 		inventory_changed.emit()
-	return amount <= 0
+	return amount
 
 func remove_item(slot_index: int, amount: int = 1) -> bool:
 	if slot_index < 0 or slot_index >= slots.size():

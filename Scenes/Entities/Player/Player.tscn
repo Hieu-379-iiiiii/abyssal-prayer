@@ -458,7 +458,6 @@ animation = &""
 [node name="Hitbox" type="Area2D" parent="WeaponAttackController" unique_id=1258019942]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponAttackController/Hitbox" unique_id=1110769923]
-position = Vector2(0, 0)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_esok8")
 

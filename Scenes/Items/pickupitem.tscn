@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b06u1e4ievkpu"]
+
+[ext_resource type="Script" uid="uid://cuc5le1nxmufk" path="res://Scripts/Resources/Items/Pickup_item.gd" id="1_xc84j"]
+[ext_resource type="Resource" path="res://Data/Items/blood_clot.tres" id="2_h0nxl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o6rod"]
+radius = 26.476404
+
+[node name="Pickup_item" type="Area2D" unique_id=560876634]
+script = ExtResource("1_xc84j")
+item_data = ExtResource("2_h0nxl")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1987863873]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130898105]
+shape = SubResource("CircleShape2D_o6rod")

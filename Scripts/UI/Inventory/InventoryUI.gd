@@ -55,14 +55,15 @@ func _show_player_items() -> void:
 	if player.inventory == null:
 		return
 
-	for slot_data in player.inventory.slots:
+	for index in range(player.inventory.slots.size()):
+		var slot_data: Dictionary = player.inventory.slots[index]
 		var item: ItemData = slot_data.get("item")
 
 		if item == null:
 			continue
 
 		var quantity: int = slot_data.get("quantity", 0)
-		_add_slot(item, quantity)
+		_add_slot(item, quantity, "", index)
 
 
 func _show_global_items() -> void:
@@ -73,10 +74,17 @@ func _show_global_items() -> void:
 		_add_slot(item, quantity, str(item_id))
 
 
-func _add_slot(item: ItemData, quantity: int, fallback_id: String = "") -> void:
+func _add_slot(item: ItemData, quantity: int, fallback_id: String = "", inventory_slot_index: int = -1) -> void:
 	var slot = slot_scene.instantiate()
 	grid.add_child(slot)
-	slot.setup(item, quantity, fallback_id)
+	slot.setup(item, quantity, fallback_id, inventory_slot_index)
+	if slot.has_signal("drag_ended"):
+		slot.drag_ended.connect(_on_inventory_drag_ended)
+
+func _on_inventory_drag_ended(slot_index: int, successful: bool) -> void:
+	if successful or slot_index < 0 or player == null or not is_instance_valid(player):
+		return
+	player.drop_inventory_item(slot_index, player.get_global_mouse_position())
 
 
 func _input(event: InputEvent) -> void:

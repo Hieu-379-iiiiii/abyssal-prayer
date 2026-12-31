@@ -69,28 +69,6 @@ grow_vertical = 0
 script = ExtResource("3_xumhp")
 slot_scene = ExtResource("4_pbxn0")
 
-[node name="EquippedBanner" type="HBoxContainer" parent="HotbarHUD" unique_id=55420723]
-visible = false
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -132.0
-offset_right = 120.0
-offset_bottom = -92.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Icon" type="TextureRect" parent="HotbarHUD/EquippedBanner" unique_id=1063865610]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="HotbarHUD/EquippedBanner" unique_id=1534688730]
-layout_mode = 2
-text = "Equipped: Unarmed"
-
 [node name="MarginContainer" type="MarginContainer" parent="HotbarHUD" unique_id=566716838]
 layout_mode = 1
 anchors_preset = 15
